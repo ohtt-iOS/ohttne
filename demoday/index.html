@@ -182,18 +182,6 @@
 
   /* ---------- 셋리스트 ---------- */
   .sets { padding-block: clamp(40px, 8vw, 96px); }
-  .stats {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px; margin: 0 0 clamp(40px, 6vw, 72px);
-  }
-  .stats dt { font-weight: 800; font-size: 13px; letter-spacing: .08em; opacity: .8; }
-  .stats dd {
-    margin: 2px 0 0; font-family: var(--hand); font-weight: 700; color: var(--leaf);
-    font-size: clamp(44px, 7vw, 84px); line-height: 1; font-variant-numeric: tabular-nums;
-    filter: url(#rough);
-  }
-  .stats dd small { font-family: var(--sans); font-weight: 800; font-size: .3em; margin-left: 4px; color: var(--sky); }
-  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }
   .timeline {
     list-style: none; margin: 0; padding: 0 0 0 clamp(18px, 3vw, 28px);
     position: relative; display: grid; gap: 0;
@@ -438,13 +426,7 @@
 
   <section class="sets" aria-labelledby="sets-label">
     <div class="wrap">
-      <p class="label" id="sets-label">Setlist · 순서대로</p>
-      <dl class="stats">
-        <div><dt>팀</dt><dd>4</dd></div>
-        <div><dt>곡</dt><dd>20</dd></div>
-        <div><dt>한 팀</dt><dd>30<small>분</small></dd></div>
-        <div><dt>전체</dt><dd>2.5<small>시간</small></dd></div>
-      </dl>
+      <p class="label" id="sets-label">Setlist</p>
       <ol class="timeline">
         <li class="slot">
           <div class="slot-time"><b>17:00</b><span>~ 17:30</span></div>
