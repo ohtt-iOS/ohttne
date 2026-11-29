@@ -39,7 +39,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; }
   img { max-width: 100%; }
-  html { overflow-x: clip; }
+  html { overflow-x: clip; background: var(--paper); }
   body {
     background: var(--paper);
     color: var(--sky);
@@ -243,20 +243,71 @@
   .fine { margin: 24px 0 0; font-size: 13px; opacity: .75; }
 
   /* ---------- 예매 ---------- */
-  .ticket { padding-block: clamp(24px, 5vw, 56px) clamp(32px, 6vw, 72px); }
-  .ticket a {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    width: 100%; padding: clamp(20px, 3vw, 30px) clamp(22px, 3.4vw, 40px);
-    background: var(--leaf); color: var(--paper-deep); text-decoration: none;
-    border-radius: 999px;
-    font-weight: 800; font-size: clamp(22px, 3.2vw, 36px); letter-spacing: -.01em;
-    transition: background .2s, translate .25s cubic-bezier(.3, 1.6, .5, 1);
+  .ticket {
+    padding-block: clamp(40px, 7vw, 88px) clamp(48px, 8vw, 96px); display: flex; justify-content: center;
+    padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
-  .ticket a:hover { background: #7bb576; translate: 0 -3px; }
-  .ticket a:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
-  .ticket a svg { width: 1.1em; height: 1.1em; flex: none; transition: translate .25s; }
-  .ticket a:hover svg { translate: 4px -4px; }
-  .ticket p { margin: 12px 0 0; font-size: 13px; opacity: .75; text-align: center; }
+  .ticket-btn {
+    --notch: 18px;
+    position: relative; display: flex; align-items: stretch;
+    width: min(100%, 640px);
+    color: var(--paper-deep); text-decoration: none;
+    background: var(--leaf);
+    border-radius: 22px;
+    -webkit-mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    --cut: calc(100% - clamp(96px, 22vw, 150px));
+    rotate: -2.5deg;
+    animation: bob 2.6s ease-in-out infinite;
+    transition: background .2s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .ticket-btn:hover { background: #7cb877; scale: 1.04; animation-play-state: paused; }
+  .ticket-btn:active { scale: .97; }
+  .ticket-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; }
+  .ticket-main {
+    flex: 1; min-width: 0;
+    padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 36px);
+    display: grid; gap: 6px;
+  }
+  .ticket-main small { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+  .ticket-main b {
+    font-family: var(--hand); font-weight: 700;
+    font-size: clamp(24px, 6.4vw, 40px); line-height: 1.05; white-space: nowrap;
+    filter: url(#rough);
+  }
+  .ticket-stub {
+    width: clamp(96px, 22vw, 150px); flex: none;
+    border-left: 2.5px dashed rgba(74, 59, 47, .45);
+    display: grid; place-items: center; align-content: center; gap: 2px;
+    font-weight: 800; text-align: center; line-height: 1.05;
+  }
+  .ticket-stub .d { font-size: clamp(26px, 5vw, 38px); font-variant-numeric: tabular-nums; }
+  .ticket-stub .m { font-size: 12px; letter-spacing: .16em; }
+  .ticket-stub svg { width: 22px; height: 22px; margin-top: 8px; transition: translate .25s; }
+  .ticket-btn:hover .ticket-stub svg { translate: 3px -3px; }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+
+  /* 떠 있는 예매 단추 */
+  .float-ticket {
+    position: fixed; z-index: 40;
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px 12px 16px;
+    background: var(--leaf); color: var(--paper-deep);
+    border-radius: 999px; text-decoration: none;
+    font-family: var(--hand); font-weight: 700; font-size: 20px; line-height: 1;
+    box-shadow: 0 6px 0 var(--leaf-dim), 0 10px 24px rgba(0, 0, 0, .3);
+    rotate: 3deg;
+    transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .float-ticket span { color: var(--paper-deep); font-size: 18px; }
+  .float-ticket:hover { scale: 1.06; }
+  .float-ticket:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+  .float-ticket.away { translate: 0 140%; opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .ticket-btn { animation: none; } }
 
   /* ---------- 언제 · 어디서 ---------- */
   .when { padding-block: clamp(56px, 10vw, 128px) clamp(40px, 6vw, 72px); }
@@ -292,7 +343,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
   <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence id="roughNoise" class="noise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
     <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
@@ -427,7 +478,6 @@
           </div>
         </li>
       </ol>
-      <p class="fine">시간은 대략이에요. 팀 사이 10분은 쉬는 시간과 무대 정리 시간이에요.</p>
     </div>
   </section>
 
@@ -435,27 +485,28 @@
     <div class="wrap">
       <p class="label" id="when-label">When · Where</p>
       <dl class="when-grid">
-        <div><dt>Date</dt><dd>Jan 9<span>2027년 1월 9일 토요일</span></dd></div>
-        <div><dt>Time</dt><dd>5 PM<span>저녁 다섯 시</span></dd></div>
-        <div><dt>Place</dt><dd>Entenbach<span>엔텐바흐</span></dd></div>
+        <div><dt>Date</dt><dd>Jan 9</dd></div>
+        <div><dt>Time</dt><dd>5 PM</dd></div>
+        <div><dt>Place</dt><dd>Entenbach</dd></div>
       </dl>
 
       <div class="count">
         <span class="count-num" id="countNum">D-41</span>
-        <span class="count-text" id="countText">공연까지 41일 남았어요.</span>
       </div>
     </div>
   </section>
-  <section class="ticket">
-    <div class="wrap">
-      <a href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">
-        <span>예매하러 가기</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>
-      <p>이벤터스 예매 페이지로 이동해요</p>
-    </div>
+  <section class="ticket" id="ticket">
+    <a class="ticket-btn" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">
+      <span class="ticket-main"><small>Demo Day 2027</small><b>예매하러 가기</b></span>
+      <span class="ticket-stub" aria-hidden="true">
+        <span class="d">01.09</span><span class="m">5 PM</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </span>
+    </a>
   </section>
 </main>
+
+<a class="float-ticket" id="floatTicket" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">♪</span></a>
 
 <footer>
   <div class="wrap">
@@ -467,16 +518,18 @@
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const floatBtn = document.getElementById('floatTicket');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => floatBtn.classList.toggle('away', e.isIntersecting), { threshold: 0.2 })
+      .observe(document.getElementById('ticket'));
+  }
 
   // 공연까지 남은 날
   const show = new Date(2027, 0, 9, 17, 0, 0);
   const num = document.getElementById('countNum');
-  const text = document.getElementById('countText');
   const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
   const days = Math.round((startOfDay(show) - startOfDay(new Date())) / 86400000);
-  if (days > 0) { num.textContent = 'D-' + days; text.textContent = '공연까지 ' + days + '일 남았어요.'; }
-  else if (days === 0) { num.textContent = 'D-DAY'; text.textContent = '오늘 저녁 다섯 시예요. Entenbach 에서 만나요.'; }
-  else { num.textContent = 'Thx!'; text.textContent = '와 주셔서 고마워요.'; }
+  num.textContent = days > 0 ? 'D-' + days : days === 0 ? 'D-DAY' : 'Thx!';
 
   if (reduce) { document.querySelectorAll('.slot').forEach(el => el.classList.add('on')); return; }
 
@@ -496,7 +549,7 @@
     const y = scrollY, vh = innerHeight;
 
     // 첫 화면: 글자와 음표가 제각각 흩어짐
-    const p = Math.min(y / Math.max(hero.offsetHeight, 1), 1.3);
+    const p = Math.min(Math.max(y, 0) / Math.max(hero.offsetHeight, 1), 1.3);
     for (const d of drifters) {
       d.el.style.translate = `${d.dx * p}px ${d.dy * p}px`;
       d.el.style.rotate = `${d.spin * p}deg`;
