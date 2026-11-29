@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo Day 2027</title>
+<meta name="description" content="2027년 1월 9일 오후 5시, Entenbach. MUTTN · 돌잡이 · RABBLE · 꼴깝 네 팀이 한 무대에 올라요.">
+<meta property="og:title" content="Demo Day 2027">
+<meta property="og:description" content="2027년 1월 9일 오후 5시, Entenbach. MUTTN · 돌잡이 · RABBLE · 꼴깝 네 팀이 한 무대에 올라요.">
+<meta property="og:image" content="https://www.ohttne.com/demoday/poster.jpg">
+<meta property="og:url" content="https://www.ohttne.com/demoday/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.ohttne.com/demoday/">
+<meta name="theme-color" content="#574638">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Jua&family=Gothic+A1:wght@400;500;800&display=swap">
+<style>
+  /* Layout: 포스터 한 장을 세로로 펼친 결 — 갈색 종이 위 손글씨 초록 제목, 파란 정보 글. 한 가지 무드로 고정(어두운 종이). */
+  :root {
+    --paper: #574638;
+    --paper-deep: #4a3b2f;
+    --leaf: #6aa266;
+    --leaf-dim: #5a8c57;
+    --sky: #6aaac6;
+    --sky-line: rgba(106, 170, 198, .6);
+    --cream: #e7dcc8;
+    --hand: "Gluten", "Jua", "Gothic A1", system-ui, sans-serif;
+    --hand-ko: "Jua", "Gluten", "Gothic A1", system-ui, sans-serif;
+    --sans: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  html { overflow-x: clip; }
+  body {
+    background: var(--paper);
+    color: var(--sky);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+  /* 종이 결: 고운 알갱이 + 얼룩 */
+  .grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    opacity: .32;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 720px) {
+    .wrap { padding-left: max(56px, env(safe-area-inset-left, 0px)); padding-right: max(56px, env(safe-area-inset-right, 0px)); }
+  }
+  .meta {
+    font-weight: 800;
+    font-size: clamp(18px, 2.6vw, 30px);
+    line-height: 1.12;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- 첫 화면 ---------- */
+  .hero { position: relative; padding-block: clamp(28px, 5vw, 64px) clamp(48px, 8vw, 96px); }
+  .hero-top { display: flex; justify-content: space-between; gap: 24px; }
+  .hero-top .right { text-align: right; }
+  .title {
+    position: relative;
+    font-family: var(--hand);
+    font-weight: 800;
+    color: var(--leaf);
+    font-size: min(31vw, 390px);
+    line-height: .86;
+    margin-block: clamp(40px, 9vw, 120px) 0;
+    margin-inline: auto;
+    width: fit-content;
+    user-select: none;
+  }
+  .title .row { display: flex; align-items: flex-end; white-space: nowrap; }
+  .title .row + .row { padding-left: .62em; margin-top: .02em; }
+  .ch {
+    display: inline-block;
+    filter: url(#rough);
+    transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+    transition: scale .35s cubic-bezier(.3, 1.6, .5, 1);
+    will-change: translate, rotate;
+    cursor: default;
+  }
+  .ch:hover { scale: 1.08; }
+  .note {
+    position: absolute;
+    width: .3em; height: auto;
+    color: var(--sky);
+    filter: url(#rough);
+    will-change: translate, rotate;
+  }
+  .note path, .note ellipse { fill: currentColor; }
+  .note .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+  .note-1 { right: -.2em; top: -.16em; }
+  .note-2 { right: -.22em; top: .98em; width: .34em; }
+
+  /* ---------- 한 줄 소개 ---------- */
+  .intro { padding-block: clamp(24px, 6vw, 72px); }
+  .intro p {
+    margin: 0;
+    max-width: 22em;
+    color: var(--cream);
+    font-weight: 500;
+    font-size: clamp(22px, 3.4vw, 40px);
+    line-height: 1.4;
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  .intro p b { color: var(--leaf); font-family: var(--hand-ko); font-weight: 400; font-size: 1.15em; }
+
+  /* ---------- 흐르는 팀 이름 ---------- */
+  .marquee { overflow: hidden; padding-block: clamp(24px, 5vw, 56px); }
+  .track {
+    display: flex; gap: .4em; width: max-content; white-space: nowrap;
+    font-family: var(--hand);
+    font-weight: 800;
+    font-size: clamp(64px, 13vw, 168px);
+    line-height: 1.05;
+    color: var(--leaf);
+    will-change: translate;
+  }
+  .track span { filter: url(#rough); }
+  .track .sep { color: var(--sky); font-size: .55em; align-self: center; }
+  .track.ko { font-family: var(--hand-ko); font-weight: 400; color: var(--leaf-dim); translate: -40% 0; }
+
+  /* ---------- 라인업 ---------- */
+  .lineup { padding-block: clamp(56px, 10vw, 128px); }
+  .label {
+    font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+    margin: 0 0 clamp(24px, 4vw, 40px);
+  }
+  .bands { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.6vw, 28px); }
+  .band {
+    display: grid;
+    grid-template-columns: auto minmax(40px, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(14px, 2.4vw, 32px);
+    --p: 1;
+  }
+  .band-name {
+    font-weight: 800;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1.2;
+    margin: 0;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .band-name small {
+    font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--sky);
+    opacity: .75; font-variant-numeric: tabular-nums;
+  }
+  .rule {
+    height: 1.5px; background: var(--sky-line);
+    transform-origin: left center;
+    transform: scaleX(var(--p));
+  }
+  .members {
+    display: flex; flex-wrap: wrap; justify-content: flex-end;
+    gap: 6px clamp(16px, 2.2vw, 30px);
+    margin: 0; padding: 0; list-style: none;
+    font-size: clamp(17px, 2.1vw, 25px);
+    font-weight: 400;
+    min-width: 0;
+  }
+  .members li {
+    translate: calc((1 - var(--p)) * var(--i) * 18px) 0;
+    transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1), color .2s;
+  }
+  .members li:hover { rotate: -6deg; color: var(--leaf); }
+  @media (max-width: 760px) {
+    .band { grid-template-columns: auto 1fr; row-gap: 10px; }
+    .members { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+
+  /* ---------- 언제 · 어디서 ---------- */
+  .when { padding-block: clamp(56px, 10vw, 128px) clamp(40px, 6vw, 72px); }
+  .when-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+    border-top: 1.5px solid var(--sky-line);
+    padding-top: clamp(24px, 3vw, 36px);
+  }
+  .when-grid dt { font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+  .when-grid dd { margin: 8px 0 0; font-weight: 800; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.1; text-transform: uppercase; color: var(--cream); }
+  .when-grid dd span { display: block; margin-top: 6px; font-weight: 500; font-size: 15px; text-transform: none; color: var(--sky); }
+  @media (max-width: 640px) { .when-grid { grid-template-columns: 1fr; } }
+
+  .count {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px;
+    margin-top: clamp(56px, 9vw, 120px);
+  }
+  .count-num {
+    font-family: var(--hand); font-weight: 800; color: var(--leaf);
+    font-size: clamp(96px, 22vw, 280px); line-height: .9;
+    font-variant-numeric: tabular-nums;
+    filter: url(#rough);
+  }
+  .count-text { color: var(--cream); font-size: clamp(17px, 2vw, 22px); font-weight: 500; max-width: 16em; }
+
+  footer { padding-block: 48px 56px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ch, .members li { transition: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence id="roughNoise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
+    <feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top meta">
+      <div>January 9<br>2027</div>
+      <div class="right">5 PM<br>Entenbach</div>
+    </div>
+
+    <h1 class="title" aria-label="Demo Day">
+      <span class="row" aria-hidden="true">
+        <span class="ch" style="--r:-3deg" data-dx="-60" data-dy="-40" data-spin="-14">D</span>
+        <span class="ch" style="font-size:.6em;--y:.1em;--r:5deg" data-dx="-20" data-dy="60" data-spin="22">e</span>
+        <span class="ch" style="font-size:.64em;--y:.02em;--r:-7deg" data-dx="15" data-dy="-90" data-spin="-18">m</span>
+        <span class="ch" style="font-size:.7em;--y:-.1em;--r:4deg" data-dx="70" data-dy="20" data-spin="30">o</span>
+      </span>
+      <span class="row" aria-hidden="true">
+        <span class="ch" style="font-size:.92em;--r:2deg" data-dx="-50" data-dy="50" data-spin="12">D</span>
+        <span class="ch" style="font-size:.6em;--y:-.04em;--r:-5deg" data-dx="10" data-dy="110" data-spin="-26">a</span>
+        <span class="ch" style="font-size:.78em;--y:.14em;--r:9deg" data-dx="80" data-dy="70" data-spin="20">y</span>
+      </span>
+
+      <svg class="note note-1" viewBox="0 0 60 70" aria-hidden="true" data-dx="40" data-dy="-220" data-spin="40">
+        <ellipse cx="17" cy="57" rx="15" ry="10" transform="rotate(-18 17 57)" />
+        <path class="stroke" stroke-width="7" d="M29 54 L36 9 Q48 5 53 12 Q55 20 52 26" />
+      </svg>
+      <svg class="note note-2" viewBox="0 0 70 70" aria-hidden="true" data-dx="60" data-dy="-160" data-spin="-36">
+        <ellipse cx="14" cy="50" rx="12" ry="8.5" transform="rotate(-18 14 50)" />
+        <ellipse cx="52" cy="58" rx="12" ry="8.5" transform="rotate(-18 52 58)" />
+        <path class="stroke" stroke-width="6.5" d="M24 47 L29 7 L64 5 L62 55 M27 26 L63 22" />
+      </svg>
+    </h1>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <p>밴드 <b>네 팀</b>, <b>스물세 명</b>이 한 무대에 올라요. 1월 9일 저녁 다섯 시, Entenbach 에서 만나요.</p>
+    </div>
+  </section>
+
+  <section class="marquee" aria-hidden="true">
+    <div class="track" data-dir="-1">
+      <span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span>
+    </div>
+    <div class="track ko" data-dir="1">
+      <span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span>
+    </div>
+  </section>
+
+  <section class="lineup" aria-labelledby="lineup-label">
+    <div class="wrap">
+      <p class="label" id="lineup-label">Line-up · 4 bands</p>
+      <ol class="bands">
+        <li class="band">
+          <h2 class="band-name">MUTTN <small>06</small></h2>
+          <span class="rule" aria-hidden="true"></span>
+          <ul class="members">
+            <li style="--i:6">문대현</li><li style="--i:5">이소영</li><li style="--i:4">황동규</li><li style="--i:3">문수빈</li><li style="--i:2">정정빈</li><li style="--i:1">김민희</li>
+          </ul>
+        </li>
+        <li class="band">
+          <h2 class="band-name">돌잡이 <small>07</small></h2>
+          <span class="rule" aria-hidden="true"></span>
+          <ul class="members">
+            <li style="--i:7">이승휘</li><li style="--i:6">정유진</li><li style="--i:5">나승호</li><li style="--i:4">최유정</li><li style="--i:3">김병건</li><li style="--i:2">백대환</li><li style="--i:1">방수민</li>
+          </ul>
+        </li>
+        <li class="band">
+          <h2 class="band-name">RABBLE <small>05</small></h2>
+          <span class="rule" aria-hidden="true"></span>
+          <ul class="members">
+            <li style="--i:5">박채운</li><li style="--i:4">배석란</li><li style="--i:3">장강빈</li><li style="--i:2">이혜수</li><li style="--i:1">홍정아</li>
+          </ul>
+        </li>
+        <li class="band">
+          <h2 class="band-name">꼴깝 <small>05</small></h2>
+          <span class="rule" aria-hidden="true"></span>
+          <ul class="members">
+            <li style="--i:5">이윤지</li><li style="--i:4">한상민</li><li style="--i:3">김도은</li><li style="--i:2">이은한</li><li style="--i:1">최사라</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="when" aria-labelledby="when-label">
+    <div class="wrap">
+      <p class="label" id="when-label">When · Where</p>
+      <dl class="when-grid">
+        <div><dt>Date</dt><dd>Jan 9<span>2027년 1월 9일 토요일</span></dd></div>
+        <div><dt>Time</dt><dd>5 PM<span>저녁 다섯 시</span></dd></div>
+        <div><dt>Place</dt><dd>Entenbach<span>엔텐바흐</span></dd></div>
+      </dl>
+
+      <div class="count">
+        <span class="count-num" id="countNum">D-41</span>
+        <span class="count-text" id="countText">공연까지 41일 남았어요.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Demo Day 2027</span>
+    <span>MUTTN · 돌잡이 · RABBLE · 꼴깝</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 공연까지 남은 날
+  const show = new Date(2027, 0, 9, 17, 0, 0);
+  const num = document.getElementById('countNum');
+  const text = document.getElementById('countText');
+  const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((startOfDay(show) - startOfDay(new Date())) / 86400000);
+  if (days > 0) { num.textContent = 'D-' + days; text.textContent = '공연까지 ' + days + '일 남았어요.'; }
+  else if (days === 0) { num.textContent = 'D-DAY'; text.textContent = '오늘 저녁 다섯 시예요. Entenbach 에서 만나요.'; }
+  else { num.textContent = 'Thx!'; text.textContent = '와 주셔서 고마워요.'; }
+
+  if (reduce) return;
+
+  const hero = document.querySelector('.hero');
+  const drifters = [...document.querySelectorAll('[data-spin]')].map(el => ({
+    el, dx: +el.dataset.dx, dy: +el.dataset.dy, spin: +el.dataset.spin
+  }));
+  const marquee = document.querySelector('.marquee');
+  const tracks = [...document.querySelectorAll('.track')];
+  const bands = [...document.querySelectorAll('.band')];
+
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+
+    // 첫 화면: 글자와 음표가 제각각 흩어짐
+    const p = Math.min(y / Math.max(hero.offsetHeight, 1), 1.3);
+    for (const d of drifters) {
+      d.el.style.translate = `${d.dx * p}px ${d.dy * p}px`;
+      d.el.style.rotate = `${d.spin * p}deg`;
+    }
+
+    // 팀 이름 띠: 스크롤 따라 서로 반대로 흐름
+    const mr = marquee.getBoundingClientRect();
+    if (mr.bottom > 0 && mr.top < vh) {
+      const t = (vh - mr.top) * 0.45;
+      tracks.forEach((tr, i) => {
+        const dir = +tr.dataset.dir;
+        tr.style.translate = dir < 0 ? `${-t}px 0` : `calc(-40% + ${t}px) 0`;
+      });
+    }
+
+    // 라인업: 줄이 그어지고 이름이 제자리로
+    for (const b of bands) {
+      const r = b.getBoundingClientRect();
+      const q = Math.min(Math.max((vh - r.top) / (vh * 0.55), 0.08), 1);
+      b.style.setProperty('--p', q.toFixed(3));
+    }
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  // 손글씨 떨림: 노이즈 씨앗을 조금씩 바꿈
+  const noise = document.getElementById('roughNoise');
+  let seed = 2;
+  setInterval(() => {
+    if (document.hidden) return;
+    seed = seed % 4 + 1;
+    noise.setAttribute('seed', seed);
+  }, 180);
+})();
+</script>
+
+</body>
+</html>
