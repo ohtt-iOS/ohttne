@@ -256,20 +256,25 @@
   .ticket-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; }
   .ticket-main {
     flex: 1; min-width: 0;
-    padding: clamp(22px, 4vw, 34px) clamp(22px, 4vw, 36px);
+    padding: clamp(22px, 4vw, 34px) clamp(16px, 3vw, 28px) clamp(22px, 4vw, 34px) clamp(20px, 4vw, 36px);
     display: grid; gap: 6px;
   }
   .ticket-main small { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
   .ticket-main b {
     font-family: var(--hand); font-weight: 700;
-    font-size: clamp(24px, 6.4vw, 40px); line-height: 1.05; white-space: nowrap;
+    font-size: clamp(22px, 5.8vw, 40px); line-height: 1.05; white-space: nowrap;
     filter: url(#rough);
   }
   .ticket-stub {
     width: clamp(96px, 22vw, 150px); flex: none;
-    border-left: 2.5px dashed rgba(74, 59, 47, .45);
+    position: relative;
     display: grid; place-items: center; align-content: center; gap: 2px;
     font-weight: 800; text-align: center; line-height: 1.05;
+  }
+  .ticket-stub::before {
+    content: ""; position: absolute; left: -3px; top: 20px; bottom: 20px; width: 6px;
+    background: radial-gradient(circle at 3px 3px, var(--paper-deep) 2.6px, #0000 3px) 0 0 / 6px 11px repeat-y;
+    opacity: .7;
   }
   .ticket-stub .d { font-size: clamp(26px, 5vw, 38px); font-variant-numeric: tabular-nums; }
   .ticket-stub .m { font-size: 12px; letter-spacing: .16em; }
