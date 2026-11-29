@@ -20,7 +20,7 @@ BSIDE_CLOSED = True      # SIDE B 모집 마감이면 홈 버튼을 회색 "모�
 
 APPS = [
     dict(
-        key="siori", kind="LifestyleApplication", title="Siori", ko="시오리", cat="독서 기록", new=False,
+        key="siori", privacy="/privacy.html", kind="LifestyleApplication", title="Siori", ko="시오리", cat="독서 기록", new=False,
         poster="#f6efdc", store="https://apps.apple.com/kr/app/id6788732084",
         play="https://play.google.com/store/apps/details?id=com.ohtt.siori.android",
         lead="책 읽다 좋았던 문장, 잊어버리기 전에. 읽는 중인 책과 마음에 남은 문장을 차곡차곡 모으는 독서 다이어리.",
@@ -33,7 +33,7 @@ APPS = [
         desc="책 읽다 좋았던 문장, 잊어버리기 전에. 인용·메모·사진 노트, 인물 관계도, 독서 잔디, 집중 타이머, 단어장까지 담은 독서 기록 앱 시오리.",
     ),
     dict(
-        key="forband", kind="MultimediaApplication", title="ForBand", ko="포밴드", cat="밴드 합주 연습", new=False,
+        key="forband", privacy="https://ohtt-ios.github.io/ForBand-public/privacy.html", kind="MultimediaApplication", title="ForBand", ko="포밴드", cat="밴드 합주 연습", new=False,
         poster="#1d1d1f", store="https://apps.apple.com/kr/app/id6793964973",
         lead="카피 연습부터 합주, 무대까지. 밴드 연습에 필요한 도구를 하나로 모은 주머니 속 연습실.",
         problem="합주 준비엔 앱이 너무 많이 필요했습니다. 느리게 듣는 플레이어, 메트로놈, 튜너, 녹음기, 세트리스트 메모까지 전부 따로따로였어요.",
@@ -45,7 +45,7 @@ APPS = [
         desc="밴드 합주 연습의 모든 것. 템포·피치 조절 플레이어, 변박 메트로놈, 튜너, 연주 영상 촬영, 세트리스트를 하나에 담은 포밴드.",
     ),
     dict(
-        key="photodesk", kind="MultimediaApplication", title="Photodesk", ko="아사진정리해야되는데", cat="사진 정리", new=True,
+        key="photodesk", privacy="https://ohtt-ios.github.io/Photodesk-public/privacy/", kind="MultimediaApplication", title="Photodesk", ko="아사진정리해야되는데", cat="사진 정리", new=False,
         poster="#0a0a0c", store="https://apps.apple.com/kr/app/id6808960253",
         play="https://play.google.com/store/apps/details?id=com.ohtt.photodesk.android",
         lead="밀린 사진 정리, 하루치씩 가볍게. 날짜를 고르고 넘기다 보면 어느새 그날 정리가 끝나요.",
@@ -58,20 +58,20 @@ APPS = [
         desc="밀린 사진 정리, 하루치씩 가볍게. 날짜를 골라 스와이프로 남기고 지우는 사진 정리 앱 아사진정리해야되는데(Photodesk).",
     ),
     dict(
-        key="nemong", kind="MultimediaApplication", title="Nemong", ko="네몽", cat="카드뉴스 캐러셀", new=True,
+        key="nemong", privacy="/nemong/privacy.html", kind="MultimediaApplication", title="Nemong", ko="네몽", cat="카드뉴스 캐러셀", new=False,
         poster="#f4f4f4", store="https://apps.apple.com/kr/app/id6817196863",
         play="https://play.google.com/store/apps/details?id=com.ohtt.nemong",
         lead="오늘 인스타에 뭐 올리지? 고민은 거기까지. 인스타 카드뉴스와 캐러셀을 폰에서 바로 만드는 네몽.",
         problem="카드뉴스 한 벌을 만들려면 장마다 같은 자리에 같은 모양으로 글을 올려야 하는데, 사진 앱에선 한 땀 한 땀 다시 맞추게 됩니다. 디자인 툴은 폰에서 쓰기엔 무겁고요.",
-        solution="사진을 고르면 글상자가 올라오고, 글꼴·색·판·외곽선을 한 번 맞추면 템플릿으로 저장해 다음 장에 바로 입힙니다. 템플릿 둘러보기에서 요즘 카드뉴스 모양과 표지·본문·마지막 한 벌 프리셋을 골라 바로 시작하고, 9:16 스토리도 같은 편집기에서 만들어요. 형광펜, 말풍선, 스티커 팩, 디카·필름 필터 22가지, 칸 나누기, 글 움직임 21가지에 피드 미리보기까지.",
+        solution="사진을 고르면 글상자가 올라오고, 글꼴·색·판·외곽선을 한 번 맞추면 템플릿으로 저장해 다음 장에 바로 입힙니다. 둘러보기에서 표지·본문·마지막 한 벌 템플릿을 골라 바로 시작하고, 커뮤니티에서는 다른 사람이 올린 템플릿을 받아 쓰거나 내 템플릿을 올릴 수 있어요. 9:16 스토리도 같은 편집기에서 만들고, 형광펜·말풍선·스티커, 디카·필름 필터, 칸 나누기, 글 움직임, 피드 미리보기까지 갖췄습니다. 하던 작업은 다른 기기에서 이어 할 수 있어요.",
         pills=["iOS 17+", "iPhone", "iPad", "Android 9+"],
         extra=[],
         cap=[("Released", "2026.10"), ("Platform", "iOS · iPadOS · Android"), ("Price", "무료 · 플러스 구독")],
         shots=["편집 화면", "템플릿 둘러보기", "스토리 모드", "하단 그라데이션", "형광펜", "말풍선", "스티커 팩", "디카·필름 필터", "칸 나누기", "글 움직임"],
-        desc="인스타 카드뉴스와 캐러셀을 폰에서 바로 만드는 네몽. 템플릿 둘러보기, 스토리 모드, 형광펜·말풍선·스티커, 필터, 칸 나누기, 글 움직임까지.",
+        desc="인스타 카드뉴스와 캐러셀을 폰에서 바로 만드는 네몽. 템플릿 둘러보기와 커뮤니티, 스토리 모드, 형광펜·말풍선·스티커, 필터, 칸 나누기, 글 움직임까지.",
     ),
     dict(
-        key="threes", kind="MultimediaApplication", title="Threes", ko="Threes", cat="영상 일기", new=True,
+        key="threes", privacy="https://ohtt-ios.github.io/Threes-public/privacy.html", kind="MultimediaApplication", title="Threes", ko="Threes", cat="영상 일기", new=False,
         poster="#fbeaee", store="https://apps.apple.com/kr/app/id6812920395",
         play="https://play.google.com/store/apps/details?id=com.ohttne.threes",
         lead="오늘 하루, 딱 세 컷이면 돼요. 3초짜리 영상 세 개를 이어 세로 영상 한 편으로 만드는 영상 일기.",
@@ -187,7 +187,7 @@ def head(title, desc, path, intro=False, extra=""):
 def links():
     return (f'<a href="{INSTA}" target="_blank" rel="noopener">Instagram</a>'
             f'<a href="mailto:{MAIL}">Mail</a>'
-            f'<a href="/privacy.html">Privacy</a>')
+            f'<a href="/privacy/">Privacy</a>')
 
 
 def index_rows(current=None):
@@ -288,7 +288,7 @@ def page_about():
     <h2>Instagram</h2>
     <p><a href="{INSTA}" target="_blank" rel="noopener">@ohtt_anyway</a></p>
     <h2>Privacy</h2>
-    <p><a href="/privacy.html">개인정보 처리방침</a></p>
+    <p><a href="/privacy/">앱별 개인정보 처리방침</a></p>
     <h2>Apps</h2>
     <div class="pills">{pills}</div>
   </aside>
@@ -297,7 +297,7 @@ def page_about():
     <div class="cap"><span class="nm">{NAME}</span><span class="r"><span><b>Apps</b>{len(APPS)}</span><span><b>Since</b>{YEAR}</span><span><b>Made by</b>1명</span></span></div>
     <p class="statement">취미가 오래 가도록,<br>작은 앱을 만듭니다.</p>
     <div class="prose">
-      <p>책을 읽고, 밴드 합주를 하고, 밀린 사진을 정리하고, 하루를 짧은 영상으로 남기는 일. 제가 매일 하는 일에 필요한 도구를 직접 만들어 쓰고, 손에 익은 것부터 하나씩 App Store에 올립니다.</p>
+      <p>책을 읽고, 밴드 합주를 하고, 밀린 사진을 정리하고, 하루를 짧은 영상으로 남기고, 인스타에 올릴 카드뉴스를 만드는 일. 제가 매일 하는 일에 필요한 도구를 직접 만들어 쓰고, 손에 익은 것부터 하나씩 App Store와 Google Play에 올립니다.</p>
       <p>앱에 대한 의견이나 제안은 언제든 메일로 보내 주세요.</p>
     </div>
     <section class="p-index" aria-label="앱 목록">
@@ -311,7 +311,34 @@ def page_about():
 ''' + tail()
 
 
-PAGES = ["/", *[f'/{a["key"]}/' for a in APPS], "/siori/tour/", "/about/", "/bside/", "/privacy.html"]
+def page_privacy():
+    desc = f"{NAME} 앱별 개인정보 처리방침 — 시오리, 포밴드, 아사진정리해야되는데, 네몽, Threes."
+    rows = "\n".join(
+        f'      <li><a class="row" href="{e(a["privacy"])}"><span class="no">[{n:02d}]</span><span class="t">{e(a["title"])}</span>'
+        f'<span class="badge"><img src="/assets/apps/{a["key"]}.png" alt="" width="27" height="27">'
+        f'<span><b>{e(a["ko"])}</b>개인정보 처리방침</span></span></a></li>'
+        for n, a in enumerate(APPS, 1))
+    return head(f"개인정보 처리방침 — {NAME}", desc, "/privacy/") + f'''<main class="proj" style="--poster:#0b0b0b">
+  <h1 class="p-title">Privacy</h1>
+  <aside class="p-side">
+    <p class="ko"><span class="nm">{NAME}</span> — 앱별 개인정보 처리방침</p>
+    <p class="lead">앱마다 처리방침이 따로 있어요. 쓰는 앱을 골라 주세요.</p>
+    <h2>Contact</h2>
+    <p><a href="mailto:{MAIL}">{MAIL}</a></p>
+  </aside>
+  <div class="p-main">
+    <section class="p-index" aria-label="앱별 개인정보 처리방침">
+      <ul class="index">
+{rows}
+      </ul>
+    </section>
+  </div>
+  <footer class="foot"><div class="l">{links()}</div><div class="r">©{YEAR}</div></footer>
+</main>
+''' + tail()
+
+
+PAGES = ["/", *[f'/{a["key"]}/' for a in APPS], "/siori/tour/", "/about/", "/bside/", "/privacy/", "/privacy.html"]
 
 
 def sitemap():
@@ -398,6 +425,7 @@ if __name__ == "__main__":
     for a in APPS:
         write(f'{a["key"]}/index.html', page_app(a))
     write("about/index.html", page_about())
+    write("privacy/index.html", page_privacy())
     write("sitemap.xml", sitemap())
     write("robots.txt", robots())
     if "--og" in sys.argv:
