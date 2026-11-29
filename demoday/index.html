@@ -184,7 +184,7 @@
   .sets { padding-block: clamp(40px, 8vw, 96px); }
   .stats {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px; margin: 0 0 clamp(28px, 4vw, 44px);
+    gap: 16px; margin: 0 0 clamp(40px, 6vw, 72px);
   }
   .stats dt { font-weight: 800; font-size: 13px; letter-spacing: .08em; opacity: .8; }
   .stats dd {
@@ -194,13 +194,6 @@
   }
   .stats dd small { font-family: var(--sans); font-weight: 800; font-size: .3em; margin-left: 4px; color: var(--sky); }
   @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }
-  .notes {
-    list-style: none; margin: 0 0 clamp(48px, 7vw, 80px); padding: 0;
-    display: grid; gap: 10px; max-width: 40em;
-    color: var(--cream); font-size: clamp(16px, 1.7vw, 18px); font-weight: 500;
-  }
-  .notes li { padding-left: 22px; position: relative; }
-  .notes li::before { content: "♪"; position: absolute; left: 0; color: var(--sky); }
   .timeline {
     list-style: none; margin: 0; padding: 0 0 0 clamp(18px, 3vw, 28px);
     position: relative; display: grid; gap: 0;
@@ -396,12 +389,6 @@
         <div><dt>한 팀</dt><dd>30<small>분</small></dd></div>
         <div><dt>전체</dt><dd>2.5<small>시간</small></dd></div>
       </dl>
-      <ul class="notes">
-        <li>애니메이션 주제가가 두 곡 있어요. MUTTN 의 Butter-fly(디지몬 어드벤처), 돌잡이의 Samurai Heart(은혼).</li>
-        <li>MUTTN 은 실리카겔·wave to earth·잔나비, 요즘 밴드 곡이 많아요.</li>
-        <li>돌잡이와 꼴깝은 YB·브리즈·체리필터·노브레인, 2000년대 밴드 곡이 많아요.</li>
-        <li>스무 곡 중 외국 곡은 세 곡이에요. 나머지는 다 국내 곡이에요.</li>
-      </ul>
       <ol class="timeline">
         <li class="slot">
           <div class="slot-time"><b>17:00</b><span>~ 17:30</span></div>
