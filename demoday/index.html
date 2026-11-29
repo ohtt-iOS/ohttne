@@ -180,6 +180,86 @@
     .members { grid-column: 1 / -1; justify-content: flex-start; }
   }
 
+  /* ---------- 셋리스트 ---------- */
+  .sets { padding-block: clamp(40px, 8vw, 96px); }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px; margin: 0 0 clamp(28px, 4vw, 44px);
+  }
+  .stats dt { font-weight: 800; font-size: 13px; letter-spacing: .08em; opacity: .8; }
+  .stats dd {
+    margin: 2px 0 0; font-family: var(--hand); font-weight: 700; color: var(--leaf);
+    font-size: clamp(44px, 7vw, 84px); line-height: 1; font-variant-numeric: tabular-nums;
+    filter: url(#rough);
+  }
+  .stats dd small { font-family: var(--sans); font-weight: 800; font-size: .3em; margin-left: 4px; color: var(--sky); }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; } }
+  .notes {
+    list-style: none; margin: 0 0 clamp(48px, 7vw, 80px); padding: 0;
+    display: grid; gap: 10px; max-width: 40em;
+    color: var(--cream); font-size: clamp(16px, 1.7vw, 18px); font-weight: 500;
+  }
+  .notes li { padding-left: 22px; position: relative; }
+  .notes li::before { content: "♪"; position: absolute; left: 0; color: var(--sky); }
+  .timeline {
+    list-style: none; margin: 0; padding: 0 0 0 clamp(18px, 3vw, 28px);
+    position: relative; display: grid; gap: 0;
+    --fill: 0;
+  }
+  .timeline::before, .timeline::after {
+    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  }
+  .timeline::before { background: var(--sky-line); opacity: .45; }
+  .timeline::after { background: var(--leaf); transform-origin: top; transform: scaleY(var(--fill)); }
+  .slot {
+    display: grid; grid-template-columns: clamp(92px, 14vw, 170px) minmax(0, 1fr);
+    gap: clamp(12px, 3vw, 40px); padding-block: clamp(20px, 3vw, 32px);
+    position: relative;
+  }
+  .slot::before {
+    content: ""; position: absolute; left: calc(-1 * clamp(18px, 3vw, 28px) - 5px); top: calc(clamp(20px, 3vw, 32px) + 10px);
+    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--sky);
+    transition: background .3s, border-color .3s;
+  }
+  .slot.on::before { background: var(--leaf); border-color: var(--leaf); }
+  .slot-time b { display: block; font-weight: 800; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .slot-time span { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .slot-name {
+    margin: 0 0 12px; font-family: var(--hand); font-weight: 700; color: var(--leaf);
+    font-size: clamp(36px, 5.6vw, 68px); line-height: 1; filter: url(#rough);
+    transition: translate .5s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .slot:not(.on) .slot-name { translate: 0 6px; }
+  .songs { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; }
+  .songs li {
+    counter-increment: s; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
+    font-size: clamp(16px, 1.9vw, 20px); color: var(--sky); transition: color .3s;
+  }
+  .songs li::before { content: counter(s); width: 1.4em; font-size: .75em; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .7; }
+  .song { font-weight: 800; }
+  .artist { font-size: .82em; opacity: .8; }
+  .slot.on .songs li { color: var(--cream); }
+  .slot.on .artist { color: var(--sky); opacity: 1; }
+  .pause { padding-block: 4px; font-size: 13px; font-weight: 800; letter-spacing: .08em; opacity: .75; }
+  .pause span { border: 1.5px dashed var(--sky-line); border-radius: 999px; padding: 4px 12px; display: inline-block; }
+  .fine { margin: 24px 0 0; font-size: 13px; opacity: .75; }
+
+  /* ---------- 예매 ---------- */
+  .ticket { padding-block: clamp(24px, 5vw, 56px) clamp(32px, 6vw, 72px); }
+  .ticket a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    width: 100%; padding: clamp(20px, 3vw, 30px) clamp(22px, 3.4vw, 40px);
+    background: var(--leaf); color: var(--paper-deep); text-decoration: none;
+    border-radius: 999px;
+    font-weight: 800; font-size: clamp(22px, 3.2vw, 36px); letter-spacing: -.01em;
+    transition: background .2s, translate .25s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .ticket a:hover { background: #7bb576; translate: 0 -3px; }
+  .ticket a:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+  .ticket a svg { width: 1.1em; height: 1.1em; flex: none; transition: translate .25s; }
+  .ticket a:hover svg { translate: 4px -4px; }
+  .ticket p { margin: 12px 0 0; font-size: 13px; opacity: .75; text-align: center; }
+
   /* ---------- 언제 · 어디서 ---------- */
   .when { padding-block: clamp(56px, 10vw, 128px) clamp(40px, 6vw, 72px); }
   .when-grid {
@@ -307,6 +387,58 @@
     </div>
   </section>
 
+  <section class="sets" aria-labelledby="sets-label">
+    <div class="wrap">
+      <p class="label" id="sets-label">Setlist · 순서대로</p>
+      <dl class="stats">
+        <div><dt>팀</dt><dd>4</dd></div>
+        <div><dt>곡</dt><dd>20</dd></div>
+        <div><dt>한 팀</dt><dd>30<small>분</small></dd></div>
+        <div><dt>전체</dt><dd>2.5<small>시간</small></dd></div>
+      </dl>
+      <ul class="notes">
+        <li>애니메이션 주제가가 두 곡 있어요. MUTTN 의 Butter-fly(디지몬 어드벤처), 돌잡이의 Samurai Heart(은혼).</li>
+        <li>MUTTN 은 실리카겔·wave to earth·잔나비, 요즘 밴드 곡이 많아요.</li>
+        <li>돌잡이와 꼴깝은 YB·브리즈·체리필터·노브레인, 2000년대 밴드 곡이 많아요.</li>
+        <li>스무 곡 중 외국 곡은 세 곡이에요. 나머지는 다 국내 곡이에요.</li>
+      </ul>
+      <ol class="timeline">
+        <li class="slot">
+          <div class="slot-time"><b>17:00</b><span>~ 17:30</span></div>
+          <div class="slot-body">
+            <h3 class="slot-name">MUTTN</h3>
+            <ol class="songs"><li><span class="song">Drive It Like You Stole It</span><span class="artist">Sing Street</span></li><li><span class="song">Realize</span><span class="artist">실리카겔</span></li><li><span class="song">사랑으로</span><span class="artist">wave to earth</span></li><li><span class="song">See Your Eyes</span><span class="artist">잔나비</span></li><li><span class="song">Butter-fly</span><span class="artist">전영호</span></li></ol>
+          </div>
+        </li>
+        <li class="pause"><span>10분 쉬어요</span></li>
+        <li class="slot">
+          <div class="slot-time"><b>17:40</b><span>~ 18:10</span></div>
+          <div class="slot-body">
+            <h3 class="slot-name">RABBLE</h3>
+            <ol class="songs"><li><span class="song">Love Never Felt So Good</span><span class="artist">Michael Jackson</span></li><li><span class="song">Antifreeze</span><span class="artist">백예린</span></li><li><span class="song">우리의 꿈</span><span class="artist">코요태</span></li><li><span class="song">바이, 썸머</span><span class="artist">아이유</span></li><li><span class="song">피차일반</span><span class="artist">음율</span></li></ol>
+          </div>
+        </li>
+        <li class="pause"><span>10분 쉬어요</span></li>
+        <li class="slot">
+          <div class="slot-time"><b>18:20</b><span>~ 18:50</span></div>
+          <div class="slot-body">
+            <h3 class="slot-name">돌잡이</h3>
+            <ol class="songs"><li><span class="song">Samurai Heart</span><span class="artist">SPYAIR</span></li><li><span class="song">Smile Boy</span><span class="artist">로이킴</span></li><li><span class="song">뭐라할까!</span><span class="artist">브리즈</span></li><li><span class="song">너를 보내고</span><span class="artist">YB</span></li><li><span class="song">Quasimodo</span><span class="artist">브로큰발렌타인</span></li></ol>
+          </div>
+        </li>
+        <li class="pause"><span>10분 쉬어요</span></li>
+        <li class="slot">
+          <div class="slot-time"><b>19:00</b><span>~ 19:30</span></div>
+          <div class="slot-body">
+            <h3 class="slot-name">꼴깝</h3>
+            <ol class="songs"><li><span class="song">잘 부탁드립니다</span></li><li><span class="song">Happy Day</span><span class="artist">체리필터</span></li><li><span class="song">Still Sunset</span><span class="artist">넬</span></li><li><span class="song">넌 내게 반했어</span><span class="artist">노브레인</span></li><li><span class="song">예술이야</span><span class="artist">싸이</span></li></ol>
+          </div>
+        </li>
+      </ol>
+      <p class="fine">시간은 대략이에요. 팀 사이 10분은 쉬는 시간과 무대 정리 시간이에요.</p>
+    </div>
+  </section>
+
   <section class="when" aria-labelledby="when-label">
     <div class="wrap">
       <p class="label" id="when-label">When · Where</p>
@@ -320,6 +452,15 @@
         <span class="count-num" id="countNum">D-41</span>
         <span class="count-text" id="countText">공연까지 41일 남았어요.</span>
       </div>
+    </div>
+  </section>
+  <section class="ticket">
+    <div class="wrap">
+      <a href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">
+        <span>예매하러 가기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <p>이벤터스 예매 페이지로 이동해요</p>
     </div>
   </section>
 </main>
@@ -345,7 +486,7 @@
   else if (days === 0) { num.textContent = 'D-DAY'; text.textContent = '오늘 저녁 다섯 시예요. Entenbach 에서 만나요.'; }
   else { num.textContent = 'Thx!'; text.textContent = '와 주셔서 고마워요.'; }
 
-  if (reduce) return;
+  if (reduce) { document.querySelectorAll('.slot').forEach(el => el.classList.add('on')); return; }
 
   const hero = document.querySelector('.hero');
   const drifters = [...document.querySelectorAll('[data-spin]')].map(el => ({
@@ -354,6 +495,8 @@
   const marquee = document.querySelector('.marquee');
   const tracks = [...document.querySelectorAll('.track')];
   const bands = [...document.querySelectorAll('.band')];
+  const timeline = document.querySelector('.timeline');
+  const slots = [...document.querySelectorAll('.slot')];
 
   let ticking = false;
   function frame() {
@@ -378,6 +521,15 @@
     }
 
     // 라인업: 줄이 그어지고 이름이 제자리로
+    // 셋리스트: 선이 내려오고 지금 보는 팀이 켜짐
+    const tr = timeline.getBoundingClientRect();
+    const f = Math.min(Math.max((vh * 0.55 - tr.top) / tr.height, 0), 1);
+    timeline.style.setProperty('--fill', f.toFixed(3));
+    for (const sl of slots) {
+      const r = sl.getBoundingClientRect();
+      sl.classList.toggle('on', r.top < vh * 0.6 && r.bottom > vh * 0.25);
+    }
+
     for (const b of bands) {
       const r = b.getBoundingClientRect();
       const q = Math.min(Math.max((vh - r.top) / (vh * 0.55), 0.08), 1);
