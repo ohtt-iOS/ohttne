@@ -314,7 +314,7 @@ def page_about():
 def page_privacy():
     desc = f"{NAME} 앱별 개인정보 처리방침 — 시오리, 포밴드, 아사진정리해야되는데, 네몽, Threes."
     rows = "\n".join(
-        f'      <li><a class="row" href="{e(a["privacy"])}"><span class="no">[{n:02d}]</span><span class="t">{e(a["title"])}</span>'
+        f'      <li><a class="row cur" href="{e(a["privacy"])}"><span class="no">[{n:02d}]</span><span class="t">{e(a["title"])}</span>'
         f'<span class="badge"><img src="/assets/apps/{a["key"]}.png" alt="" width="27" height="27">'
         f'<span><b>{e(a["ko"])}</b>개인정보 처리방침</span></span></a></li>'
         for n, a in enumerate(APPS, 1))
