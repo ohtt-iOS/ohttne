@@ -13,10 +13,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.ohttne.com/demoday/">
 <meta name="theme-color" content="#574638">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@700;800&family=Jua&family=Gothic+A1:wght@400;500;800&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
+<link rel="preload" href="fonts/hangulim-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* 한굴림체 Bold(AI올컷, SIL OFL 1.1) — 이 페이지 글자만 남긴 판, 라이선스는 fonts/OFL.txt */
+  @font-face { font-family: "HanGulim"; font-weight: 700; font-display: swap; src: url("fonts/hangulim-bold.woff2") format("woff2"); }
   /* Layout: 포스터 한 장을 세로로 펼친 결 — 갈색 종이 위 손글씨 초록 제목, 파란 정보 글. 한 가지 무드로 고정(어두운 종이). */
   :root {
     --paper: #574638;
@@ -26,9 +28,8 @@
     --sky: #6aaac6;
     --sky-line: rgba(106, 170, 198, .6);
     --cream: #e7dcc8;
-    --hand: "Gluten", "Jua", "Gothic A1", system-ui, sans-serif;
-    --hand-ko: "Jua", "Gluten", "Gothic A1", system-ui, sans-serif;
-    --sans: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --hand: "HanGulim", "SUIT", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --sans: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -79,9 +80,9 @@
   .title {
     position: relative;
     font-family: var(--hand);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--leaf);
-    font-size: min(31vw, 390px);
+    font-size: min(26vw, 250px);
     line-height: .86;
     margin-block: clamp(40px, 9vw, 120px) 0;
     margin-inline: auto;
@@ -111,34 +112,21 @@
   .note-1 { right: -.2em; top: -.16em; }
   .note-2 { right: -.22em; top: .98em; width: .34em; }
 
-  /* ---------- 한 줄 소개 ---------- */
-  .intro { padding-block: clamp(24px, 6vw, 72px); }
-  .intro p {
-    margin: 0;
-    max-width: 22em;
-    color: var(--cream);
-    font-weight: 500;
-    font-size: clamp(22px, 3.4vw, 40px);
-    line-height: 1.4;
-    text-wrap: balance;
-    word-break: keep-all;
-  }
-  .intro p b { color: var(--leaf); font-family: var(--hand-ko); font-weight: 400; font-size: 1.15em; }
 
   /* ---------- 흐르는 팀 이름 ---------- */
   .marquee { overflow: hidden; padding-block: clamp(24px, 5vw, 56px); }
   .track {
     display: flex; gap: .4em; width: max-content; white-space: nowrap;
     font-family: var(--hand);
-    font-weight: 800;
-    font-size: clamp(64px, 13vw, 168px);
+    font-weight: 700;
+    font-size: clamp(52px, 9.5vw, 124px);
     line-height: 1.05;
     color: var(--leaf);
     will-change: translate;
   }
   .track span { filter: url(#rough); }
   .track .sep { color: var(--sky); font-size: .55em; align-self: center; }
-  .track.ko { font-family: var(--hand-ko); font-weight: 400; color: var(--leaf-dim); translate: -40% 0; }
+  .track.ko { color: var(--leaf-dim); translate: -40% 0; }
 
   /* ---------- 라인업 ---------- */
   .lineup { padding-block: clamp(56px, 10vw, 128px); }
@@ -179,7 +167,7 @@
     min-width: 0;
   }
   .members li {
-    translate: calc((1 - var(--p)) * var(--i) * 18px) 0;
+    translate: calc((1 - var(--p)) * (24px + var(--i) * 4px)) 0;
     transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1), color .2s;
   }
   .members li:hover { rotate: -6deg; color: var(--leaf); }
@@ -206,8 +194,8 @@
     margin-top: clamp(56px, 9vw, 120px);
   }
   .count-num {
-    font-family: var(--hand); font-weight: 800; color: var(--leaf);
-    font-size: clamp(96px, 22vw, 280px); line-height: .9;
+    font-family: var(--hand); font-weight: 700; color: var(--leaf);
+    font-size: clamp(80px, 15vw, 196px); line-height: .9;
     font-variant-numeric: tabular-nums;
     filter: url(#rough);
   }
@@ -225,7 +213,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence id="roughNoise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
-    <feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G" />
+    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
   </filter>
 </svg>
 
@@ -265,11 +253,6 @@
 </header>
 
 <main>
-  <section class="intro">
-    <div class="wrap">
-      <p>밴드 <b>네 팀</b>, <b>스물세 명</b>이 한 무대에 올라요. 1월 9일 저녁 다섯 시, Entenbach 에서 만나요.</p>
-    </div>
-  </section>
 
   <section class="marquee" aria-hidden="true">
     <div class="track" data-dir="-1">
