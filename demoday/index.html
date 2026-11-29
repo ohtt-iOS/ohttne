@@ -14,6 +14,9 @@
 <link rel="canonical" href="https://www.ohttne.com/demoday/">
 <meta name="theme-color" content="#574638">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@800&text=DemoDay&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
 <link rel="preload" href="fonts/hangulim-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -28,6 +31,7 @@
     --sky: #6aaac6;
     --sky-line: rgba(106, 170, 198, .6);
     --cream: #e7dcc8;
+    --title: "Gluten", "HanGulim", system-ui, sans-serif;
     --hand: "HanGulim", "SUIT", "Apple SD Gothic Neo", system-ui, sans-serif;
     --sans: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     color-scheme: dark;
@@ -79,10 +83,10 @@
   .hero-top .right { text-align: right; }
   .title {
     position: relative;
-    font-family: var(--hand);
-    font-weight: 700;
+    font-family: var(--title);
+    font-weight: 800;
     color: var(--leaf);
-    font-size: min(26vw, 250px);
+    font-size: min(31vw, 390px);
     line-height: .86;
     margin-block: clamp(40px, 9vw, 120px) 0;
     margin-inline: auto;
@@ -93,7 +97,7 @@
   .title .row + .row { padding-left: .62em; margin-top: .02em; }
   .ch {
     display: inline-block;
-    filter: url(#rough);
+    filter: url(#roughBig);
     transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
     transition: scale .35s cubic-bezier(.3, 1.6, .5, 1);
     will-change: translate, rotate;
@@ -212,8 +216,12 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence id="roughNoise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
+    <feTurbulence id="roughNoise" class="noise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
     <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <filter id="roughBig" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence class="noise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
+    <feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G" />
   </filter>
 </svg>
 
@@ -382,12 +390,12 @@
   frame();
 
   // 손글씨 떨림: 노이즈 씨앗을 조금씩 바꿈
-  const noise = document.getElementById('roughNoise');
+  const noises = document.querySelectorAll('.noise');
   let seed = 2;
   setInterval(() => {
     if (document.hidden) return;
     seed = seed % 4 + 1;
-    noise.setAttribute('seed', seed);
+    noises.forEach(n => n.setAttribute('seed', seed));
   }, 180);
 })();
 </script>
