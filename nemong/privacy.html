@@ -130,7 +130,7 @@
     </h1>
     <p class="meta">
       <b>네몽</b>(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 아래와 같이 데이터를 처리합니다.<br>
-      시행일자 (Effective date): <b>2026년 10월 1일</b> · 개정 (Revised): <b>2026년 11월 21일</b> — 커뮤니티(14항)·AI 캡션(15항)·다른 기기와 이어 하기(13항) 항목 추가 · 2026년 11월 20일 — 물어보기(편집 화면 도움말) 항목 추가 · 2026년 10월 30일 — 선택 로그인·플러스 연동, 계정 삭제, 문의 처리 항목 추가
+      시행일자 (Effective date): <b>2026년 10월 1일</b> · 개정 (Revised): <b>2026년 12월 2일</b> — 맥(macOS) 판(16항) 항목 추가 · 2026년 11월 21일 — 커뮤니티(14항)·AI 캡션(15항)·다른 기기와 이어 하기(13항) 항목 추가 · 2026년 11월 20일 — 물어보기(편집 화면 도움말) 항목 추가 · 2026년 10월 30일 — 선택 로그인·플러스 연동, 계정 삭제, 문의 처리 항목 추가
     </p>
   </header>
 
@@ -274,6 +274,18 @@
   <h2><span class="toc-row"><span class="num">15</span><span class="t">AI 캡션</span><span class="leader"></span><span class="en">"AI Caption"</span></span></h2>
   <p>플러스 사용자가 편집 화면의 <strong>'AI 캡션'</strong>에서 만들기를 누르면, 그 작업의 장마다 글과 고른 길이·말투·해시태그, 직접 쓴 메모를 개발자 서버를 거쳐 <strong>Anthropic(미국)</strong>으로 보내 SNS 캡션을 만듭니다. 사진은 보내지 않습니다. 하루 횟수 제한과 오용 방지를 위해 설치 식별자·앱 언어·기기 종류·앱 버전을 함께 보냅니다. 보낸 글·메모와 만든 캡션은 서버에 남기지 않고, 그날 횟수만 8일 보관합니다. 누르지 않으면 아무것도 보내지 않습니다.</p>
   <p class="en-note">When a Plus user taps create in the editor's "AI Caption", the text on each card of that work, the chosen length, tone and hashtags, and any memo you write are sent through our server to Anthropic (US) to write a social caption. Photos are not sent. An install ID, the app language, platform and app version are sent for daily limits and abuse prevention. The text, memo and generated caption are not stored on our server; only the day's count is kept for 8 days. Nothing is sent unless you use it.</p>
+
+  <h2><span class="toc-row"><span class="num">16</span><span class="t">맥(macOS) 판에 관하여</span><span class="leader"></span><span class="en">Mac app</span></span></h2>
+  <p>네몽 맥 앱은 Mac App Store 판과, 웹사이트(<a href="https://nemong.ohttne.com/mac/">nemong.ohttne.com/mac</a>)에서 내려받는 판이 있으며 위 내용이 그대로 적용됩니다. 다른 점은 아래와 같습니다.</p>
+  <ul>
+    <li><strong>내려받는 판의 결제.</strong> 앱 안에서 결제하지 않습니다. 아이폰·안드로이드 앱에서 산 네몽 플러스를 같은 계정으로 로그인해 씁니다(10항).</li>
+    <li><strong>내려받는 판의 Apple 로그인.</strong> Apple 웹 로그인 페이지(appleid.apple.com)에서 로그인합니다. Apple이 돌려주는 로그인 확인 값(식별 토큰·인증 코드)은 개발자 서버(Cloudflare)를 거쳐 곧바로 앱으로 넘겨지며 서버에 저장하지 않습니다. 받는 정보는 10항과 같습니다(계정 식별자·이메일 주소).</li>
+    <li><strong>업데이트 확인.</strong> 내려받는 판은 켤 때 개발자 서버에서 최신 버전 정보를 받아 옵니다. 이때 이용자나 기기를 알아볼 수 있는 값은 보내지 않습니다. 새 버전을 받으면 그 파일을 기기의 '다운로드' 폴더에 저장합니다.</li>
+    <li><strong>내려받기 수.</strong> 웹사이트와 앱에서 내려받은 횟수를 날짜별 숫자로만 셉니다. 과도한 요청을 막기 위해 IP 주소를 잠깐 쓰지만 저장하지 않습니다.</li>
+    <li><strong>AI 연결(선택).</strong> 이용자가 켜면 이 맥 안에서만 열리는 연결(127.0.0.1)로 Claude 같은 AI 앱이 네몽에서 카드를 만들고 고칩니다. 네몽은 이 기능으로 인터넷에 아무것도 보내지 않으며, AI 앱에 넘어간 내용은 그 앱의 방침을 따릅니다. 끄면 연결이 닫힙니다.</li>
+    <li><strong>사용 통계·오류 정보.</strong> 3항과 같이 Firebase Analytics와 Crashlytics를 씁니다. 어느 판(스토어·내려받기)인지 구분하는 값이 함께 기록됩니다.</li>
+  </ul>
+  <p class="en-note">Nemong for Mac is available from the Mac App Store and as a download from nemong.ohttne.com/mac; everything above applies, with these differences. The downloaded version has no in-app purchases — you use Nemong Plus bought in the iPhone or Android app by signing in with the same account (§10). In the downloaded version, Sign in with Apple happens on Apple's web page (appleid.apple.com); the sign-in result Apple returns (identity token and authorization code) passes through our server (Cloudflare) straight to the app and is not stored; we receive the same data as in §10. The downloaded version fetches the latest version info from our server at launch without sending anything that identifies you or your device, and saves update files to your Downloads folder. We count downloads as daily totals only; IP addresses are used briefly for rate limiting and not stored. If you turn on AI Connection, AI apps such as Claude can create and edit cards in Nemong through a connection open only on this Mac (127.0.0.1); Nemong sends nothing to the internet for this feature, and what the AI app receives is governed by that app's policy. Firebase Analytics and Crashlytics are used as in §3, together with a value indicating which version (store or download) you use.</p>
 
   <p>개발자: Ohtt · 연락처: <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> · 웹사이트: <a href="https://www.ohttne.com/">https://www.ohttne.com/</a></p>
 
