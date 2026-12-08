@@ -130,7 +130,7 @@
     </h1>
     <p class="meta">
       <b>Croffle</b>(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 아래와 같이 데이터를 처리합니다. iPhone·iPad·Mac·Android 앱에 함께 적용됩니다.<br>
-      시행일자 (Effective date): <b>2026년 12월 5일</b>
+      시행일자 (Effective date): <b>2026년 12월 9일</b>
     </p>
   </header>
 
@@ -159,6 +159,7 @@
         <tr><td>프로젝트·자막·대본·일정<br><span class="td-en">Projects · captions · scripts</span></td><td>편집을 자동 저장하고 이어서 열기 위해, 프롬프터 촬영과 일정 관리를 위해</td><td>기기(로컬) — 전송 없음</td></tr>
         <tr><td>음성(받아쓰기)<br><span class="td-en">Speech</span></td><td>영상 속 말소리로 자막을 만들고 무음을 찾기 위해. 기기 안 음성 인식만 씁니다</td><td>기기(로컬) — 전송 없음</td></tr>
         <tr><td>사용 통계·오류 정보 (iPhone·iPad)<br><span class="td-en">Usage stats · crash reports</span></td><td>앱 개선과 오류 수정 — 기능 사용 이벤트, 기기 모델·OS·앱 버전, 크래시 진단. 영상·자막·글·파일 이름은 포함하지 않음(3항)</td><td>Google Firebase로 전송</td></tr>
+        <tr><td>멈춤 진단 정보 (iPhone·iPad·Mac)<br><span class="td-en">Hang diagnostics</span></td><td>앱이 멈추거나 느려진 원인을 찾아 고치기 위해 — 앱이 2초 넘게 응답하지 않았거나 비정상으로 종료됐을 때, 또는 가져오기 같은 작업이 오래 걸렸을 때의 멈춘 위치(앱 코드 주소), 걸린 시간, 그때 하던 작업 코드, 기기 모델·OS·앱 버전, 메모리 사용량, 지원 코드. 영상·사진·자막·글의 내용과 프로젝트·파일 이름은 포함하지 않음(3항)</td><td>개발자 서버에 90일</td></tr>
         <tr><td>설치 식별자<br><span class="td-en">Install ID</span></td><td>아래 서버 기능의 하루 사용 한도를 세기 위해. 앱이 처음 만들 때 정하는 무작위 값으로, 이름·기기 고유번호와 연결되지 않습니다</td><td>기기 · 개발자 서버</td></tr>
         <tr><td>AI 목소리에 넣은 글 (쓸 때만)<br><span class="td-en">Text for AI voice</span></td><td>글을 목소리로 바꾸기 위해(4항)</td><td>저장하지 않음 — 사용량 숫자만 서버에</td></tr>
         <tr><td>AI 캡션 재료 (쓸 때만)<br><span class="td-en">Material for AI caption</span></td><td>영상과 함께 올릴 글을 쓰기 위해 — 자막·화면 글·메모·프로젝트 이름(5항)</td><td>개발자 서버에 일부 30일</td></tr>
@@ -176,6 +177,8 @@
   <p><strong>iPhone·iPad 앱</strong>은 앱 개선을 위해 Google Analytics for Firebase와 Firebase Crashlytics로 익명 사용 통계와 오류 정보를 보냅니다. 보내는 것은 어떤 기능을 썼는지(예: 내보내기, 자막 만들기, 스타일 적용 — 영어 코드와 숫자 구간), 기기 모델과 OS·앱 버전, Firebase가 붙이는 앱 인스턴스 ID, IP로 짐작한 대략적 지역, 크래시 진단 정보입니다. <strong>영상·사진·자막·글의 내용, 프로젝트·파일 이름은 보내지 않습니다.</strong> 광고 식별자(IDFA)를 쓰지 않고, 광고 개인화를 끄며, 이용자 식별자를 붙이지 않습니다. 통계는 14개월 보관되며, 분석을 위해 Google BigQuery(미국)에도 저장됩니다. 앱 안에 통계를 끄는 설정은 없습니다. Google의 처리 방식은 <a href="https://firebase.google.com/support/privacy">Firebase 개인정보 보호 안내</a>를 참고하세요.</p>
   <p class="en-note">The iPhone and iPad apps send anonymous usage statistics and crash reports via Google Analytics for Firebase and Firebase Crashlytics: which features are used (coded names and numeric ranges), device model, OS and app version, the app-instance ID assigned by Firebase, approximate region derived from IP, and crash diagnostics. The content of your videos, photos, captions or text, and project or file names, are never sent. No advertising identifier (IDFA) is used, ad personalization is off, and no user ID is attached. Statistics are kept for 14 months and are also stored in Google BigQuery (US) for analysis. There is no in-app switch to turn statistics off.</p>
   <p><strong>Mac·Android 앱</strong>에는 사용 통계·오류 보고 SDK가 들어 있지 않습니다.</p>
+  <p><strong>멈춤 진단 정보</strong>: iPhone·iPad·Mac 앱은 앱이 2초 넘게 멈췄거나, 멈춘 채 또는 비정상으로 종료됐거나, 가져오기 같은 작업이 오래 걸렸을 때 그 원인을 찾기 위한 기록을 개발자 서버(Cloudflare)로 보냅니다. 보내는 것은 멈춘 위치(앱 코드 주소), 걸린 시간, 그때 하던 작업과 직전 조작의 코드, 기기 모델·OS·앱 버전, 메모리 사용량, 지원 코드(설치 식별자·기기 식별자 앞부분 — 문의할 때 기록을 찾기 위해)입니다. <strong>영상·사진·자막·글의 내용, 프로젝트·파일 이름은 보내지 않습니다.</strong> 외부 SDK를 쓰지 않으며, 기록은 90일 뒤 삭제됩니다.</p>
+  <p class="en-note">Hang diagnostics: when the app freezes for more than 2 seconds, exits while frozen or unexpectedly, or a task such as importing takes unusually long, the iPhone, iPad and Mac apps send a diagnostic record to the developer server (Cloudflare): where it stopped (code addresses), how long, codes for the task and the last actions, device model, OS and app version, memory use and your support code (the start of the install ID and device ID, used to find your record when you contact us). No video, photo, caption or text content and no project or file names are sent. No third-party SDK is used, and records are deleted after 90 days.</p>
   <p class="en-note">The Mac and Android apps contain no analytics or crash-reporting SDK.</p>
 
   <h2><span class="toc-row"><span class="num">04</span><span class="t">AI 목소리</span><span class="leader"></span><span class="en">AI voice</span></span></h2>
@@ -223,6 +226,7 @@
       <tbody>
         <tr><td>기기에 저장된 프로젝트·미디어·대본</td><td>이용자가 앱에서 지우거나 앱을 삭제할 때까지</td></tr>
         <tr><td>사용 통계 (Firebase)</td><td>14개월 (Google 보유 정책)</td></tr>
+        <tr><td>멈춤 진단 정보</td><td>90일 뒤 삭제</td></tr>
         <tr><td>AI 목소리 사용량 (글 내용 없음)</td><td>설치 식별자별 하루 사용량 숫자를 운영 통계로 보관</td></tr>
         <tr><td>AI 캡션 기록</td><td>30일 뒤 삭제 · IP별 하루 횟수는 8일 뒤 삭제</td></tr>
         <tr><td>공유한 스타일</td><td>파일은 1년 뒤 삭제 · 링크 기록은 보관(요청하면 삭제)</td></tr>
@@ -231,8 +235,8 @@
       </tbody>
     </table>
   </div>
-  <p>설치 식별자로 남은 기록(AI 목소리 사용량, AI 캡션 기록, 스타일 링크)의 삭제나 열람을 원하면 <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> 로 알려 주세요. 스타일 링크는 링크 주소를 함께 보내 주시면 됩니다. 앱을 삭제하면 기기의 설치 식별자도 함께 사라집니다.</p>
-  <p class="en-note">To request deletion of or access to records tied to an install ID (AI voice usage, AI caption logs, style links), email ohttangent@gmail.com — for style links, include the link. Uninstalling the app removes the install ID from your device.</p>
+  <p>설치 식별자로 남은 기록(AI 목소리 사용량, AI 캡션 기록, 스타일 링크, 멈춤 진단 정보)의 삭제나 열람을 원하면 <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> 로 알려 주세요. 스타일 링크는 링크 주소를 함께 보내 주시면 됩니다. 앱을 삭제하면 기기의 설치 식별자도 함께 사라집니다.</p>
+  <p class="en-note">To request deletion of or access to records tied to an install ID (AI voice usage, AI caption logs, style links, hang diagnostics), email ohttangent@gmail.com — for style links, include the link. Uninstalling the app removes the install ID from your device.</p>
 
   <h2><span class="toc-row"><span class="num">10</span><span class="t">처리 위탁·국외 이전</span><span class="leader"></span><span class="en">Processors and transfers</span></span></h2>
   <p>앱은 이용자의 개인정보를 판매하지 않으며, 아래 업체 외의 제3자에게 제공하지 않습니다. 서비스 운영을 위해 아래 업체에 처리를 맡기며, 이 과정에서 정보가 국외로 이전됩니다.</p>
@@ -241,7 +245,7 @@
     <table>
       <thead><tr><th>업체 (Processor)</th><th>맡기는 일 · 항목</th><th>나라</th></tr></thead>
       <tbody>
-        <tr><td>Cloudflare, Inc.</td><td>개발자 서버·글꼴 서버 운영(Workers·D1·KV·R2) — 4~7항의 서버 기록</td><td>미국 등 Cloudflare 전 세계 네트워크</td></tr>
+        <tr><td>Cloudflare, Inc.</td><td>개발자 서버·글꼴 서버 운영(Workers·D1·KV·R2) — 3~7항의 서버 기록</td><td>미국 등 Cloudflare 전 세계 네트워크</td></tr>
         <tr><td>Google LLC</td><td>Firebase Analytics·Crashlytics·BigQuery — 3항의 사용 통계·오류 정보(iPhone·iPad) · 로그인(Google로 로그인) · Google Play 구독 결제와 구매 확인(Android)</td><td>미국</td></tr>
         <tr><td>ElevenLabs Inc.</td><td>AI 목소리 — 음성으로 바꿀 글(쓸 때만)</td><td>미국</td></tr>
         <tr><td>Anthropic PBC</td><td>AI 캡션 — 자막·화면 글·메모·프로젝트 이름, 설치 식별자(쓸 때만)</td><td>미국</td></tr>
