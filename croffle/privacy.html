@@ -130,7 +130,7 @@
     </h1>
     <p class="meta">
       <b>Croffle</b>(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 아래와 같이 데이터를 처리합니다. iPhone·iPad·Mac·Android 앱에 함께 적용됩니다.<br>
-      시행일자 (Effective date): <b>2026년 12월 9일</b>
+      시행일자 (Effective date): <b>2026년 12월 11일</b>
     </p>
   </header>
 
@@ -165,6 +165,7 @@
         <tr><td>AI 캡션 재료 (쓸 때만)<br><span class="td-en">Material for AI caption</span></td><td>영상과 함께 올릴 글을 쓰기 위해 — 자막·화면 글·메모·프로젝트 이름(5항)</td><td>개발자 서버에 일부 30일</td></tr>
         <tr><td>공유한 스타일 (쓸 때만)<br><span class="td-en">Shared styles</span></td><td>스타일을 링크로 다른 사람에게 주기 위해 — 스타일 설정·이름·견본 글·견본 그림(6항)</td><td>개발자 서버에 1년</td></tr>
         <tr><td>계정·구매 연결 기록 (로그인 시)<br><span class="td-en">Account · purchase links</span></td><td>여러 기기에서 같은 Croffle 플러스를 쓰기 위해 — 계정 식별자, 기기 종류, 스토어 거래 번호(7항). 이메일·이름은 저장하지 않음</td><td>개발자 서버</td></tr>
+        <tr><td>인스타그램 게시물 정보 (연결 시)<br><span class="td-en">Instagram post data</span></td><td>대본 탭 달력에 내가 올린 게시물·조회수를 보여 주기 위해 — 계정 이름·프로필 사진·팔로워 수, 게시물 날짜·캡션·썸네일·종류·조회수·좋아요·댓글 수, 접근 토큰(15항)</td><td>기기(로컬) — 개발자 서버에 저장하지 않음</td></tr>
       </tbody>
     </table>
   </div>
@@ -232,6 +233,7 @@
         <tr><td>공유한 스타일</td><td>파일은 1년 뒤 삭제 · 링크 기록은 보관(요청하면 삭제)</td></tr>
         <tr><td>계정·기기 기록</td><td>계정을 지울 때까지 — 지우면 바로 삭제</td></tr>
         <tr><td>구매 연결 기록</td><td>계정을 지우면 계정과의 연결을 끊고 보관</td></tr>
+        <tr><td>인스타그램 연결 정보</td><td>기기에만 — 연결을 끊거나 앱을 지우면 삭제. 개발자 서버에는 남지 않음</td></tr>
       </tbody>
     </table>
   </div>
@@ -250,6 +252,7 @@
         <tr><td>ElevenLabs Inc.</td><td>AI 목소리 — 음성으로 바꿀 글(쓸 때만)</td><td>미국</td></tr>
         <tr><td>Anthropic PBC</td><td>AI 캡션 — 자막·화면 글·메모·프로젝트 이름, 설치 식별자(쓸 때만)</td><td>미국</td></tr>
         <tr><td>Apple Inc.</td><td>로그인(Apple로 로그인), 구독 결제와 구매 확인</td><td>미국</td></tr>
+        <tr><td>Meta Platforms, Inc.</td><td>인스타그램 연결(15항) — 이용자가 연결한 계정의 로그인·권한 승인과 게시물 정보 제공(연결할 때만)</td><td>미국</td></tr>
       </tbody>
     </table>
   </div>
@@ -273,12 +276,25 @@
   <ul>
     <li><strong>미디어는 기기 안에서만 처리됩니다.</strong> 영상·사진 고르기는 Android 사진 선택기(Photo Picker)를 쓰므로 보관함 전체 접근 권한을 요청하지 않으며, 내보낸 영상은 기기의 갤러리(<em>Movies/Croffle</em>)에 저장됩니다.</li>
     <li><strong>사용 통계·오류 보고·광고 SDK가 없습니다.</strong> 광고 ID(Advertising ID)를 수집하지 않습니다.</li>
-    <li><strong>인터넷 권한의 용도.</strong> 글꼴 내려받기, AI 목소리(4항), AI 캡션(5항), 스타일 공유 링크(6항), Google 로그인과 Google Play 구독 결제(7항), GIF 검색·음악 내려받기(8항)에 쓰입니다.</li>
+    <li><strong>인터넷 권한의 용도.</strong> 글꼴 내려받기, AI 목소리(4항), AI 캡션(5항), 스타일 공유 링크(6항), Google 로그인과 Google Play 구독 결제(7항), GIF 검색·음악 내려받기(8항), 인스타그램 연결(15항)에 쓰입니다.</li>
     <li><strong>카메라·마이크·음성 인식·알림</strong>은 촬영·녹음·자막 만들기·내보내기 진행 알림에만 쓰며, 음성 인식은 기기 안 인식만 씁니다.</li>
     <li><strong>기기 백업.</strong> Android 자동 백업을 켜 둔 경우 앱 설정(설치 식별자 포함)이 이용자의 Google 계정 백업에 들어갈 수 있습니다.</li>
     <li><strong>삭제 요청.</strong> AI 캡션 기록과 스타일 링크의 삭제는 <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> 로 요청할 수 있습니다.</li>
   </ul>
-  <p class="en-note">For the Android app on Google Play (package com.ohtt.croffle): media is processed only on the device — picking uses the Android Photo Picker and exports are saved to the gallery (Movies/Croffle). No analytics, crash-reporting or ad SDKs are included and no Advertising ID is collected. Internet access is used for font downloads, AI caption (§5), style share links (§6), AI voice (§4), sign-in with Google and Google Play subscriptions (§7), GIF search and music downloads (§8). Camera, microphone, speech recognition and notifications are used only for recording, captions and export progress; speech recognition runs on the device. If Android auto backup is on, app settings (including the install ID) may be included in your Google account backup. Deletion of AI caption logs and style links can be requested at ohttangent@gmail.com.</p>
+  <p class="en-note">For the Android app on Google Play (package com.ohtt.croffle): media is processed only on the device — picking uses the Android Photo Picker and exports are saved to the gallery (Movies/Croffle). No analytics, crash-reporting or ad SDKs are included and no Advertising ID is collected. Internet access is used for font downloads, AI caption (§5), style share links (§6), AI voice (§4), sign-in with Google and Google Play subscriptions (§7), GIF search and music downloads (§8), and Instagram connection (§15). Camera, microphone, speech recognition and notifications are used only for recording, captions and export progress; speech recognition runs on the device. If Android auto backup is on, app settings (including the install ID) may be included in your Google account backup. Deletion of AI caption logs and style links can be requested at ohttangent@gmail.com.</p>
+  <h2><span class="toc-row"><span class="num">15</span><span class="t">인스타그램 연결 (인스타 달력)</span><span class="leader"></span><span class="en">Instagram connection</span></span></h2>
+  <p>iPhone·iPad·Android 앱의 대본 탭 달력에 내가 인스타그램에 올린 게시물을 보여 주는 기능입니다. <strong>연결은 선택</strong>이며, 크리에이터·비즈니스(프로페셔널) 계정만 연결할 수 있습니다.</p>
+  <ul>
+    <li><strong>로그인.</strong> 연결하면 Meta의 로그인 창(인스타그램 또는 페이스북으로 로그인)이 열리고, 이용자가 고른 인스타그램 계정과 권한만 앱에 허용됩니다. 비밀번호는 앱이나 개발자 서버가 보지 않습니다.</li>
+    <li><strong>개발자 서버는 한 단계만 거칩니다.</strong> Meta가 돌려준 일회용 코드를 접근 토큰으로 바꾸는 일(앱 비밀값이 필요한 단계)만 개발자 서버(Cloudflare)가 하며, 코드와 토큰을 저장하거나 기록하지 않습니다.</li>
+    <li><strong>기기에만 저장합니다.</strong> 접근 토큰은 기기의 보안 저장소(iPhone 키체인, Android 키스토어로 암호화)에, 가져온 정보는 앱 폴더에만 둡니다. 가져오는 정보: 계정 이름·표시 이름·프로필 사진·팔로워 수·게시물 수, 게시물별 날짜·캡션·종류(릴스·사진 등)·썸네일·링크·좋아요·댓글 수·조회수·유료 광고 표시. 썸네일은 작게 줄여 기기에 저장합니다. 이 정보는 기기에서 Meta(graph.facebook.com)로 바로 요청하며 개발자 서버를 거치지 않습니다.</li>
+    <li><strong>쓰는 곳.</strong> 달력에 게시물 썸네일·광고 여부를 표시하고, 달별 조회수·팔로워 변화를 보여 주는 데에만 씁니다. 광고·마케팅·다른 사람에게 제공하는 데 쓰지 않습니다.</li>
+    <li><strong>메시지는 읽지 않습니다.</strong> Meta의 연결 방식상 로그인 창에 메시지 관련 권한이 함께 표시될 수 있지만, 앱은 다이렉트 메시지를 읽거나 보내지 않습니다.</li>
+    <li><strong>연결 끊기와 삭제.</strong> 앱의 인스타 계정 판에서 [연결 끊기]를 누르면 그 계정의 토큰·게시물 정보·썸네일이 기기에서 바로 지워집니다. 인스타그램 설정 › 앱 및 웹사이트(또는 페이스북 비즈니스 통합)에서 Croffle 권한을 해제할 수도 있습니다. Meta를 통해 데이터 삭제를 요청하면 개발자 서버에는 저장한 정보가 없으므로 확인 번호만 돌려드립니다.</li>
+    <li><strong>사용 통계.</strong> iPhone·iPad 앱은 연결 성공·실패 같은 기능 사용 횟수를 3항의 통계에 포함할 수 있으며, 계정 이름·게시물 내용은 보내지 않습니다.</li>
+  </ul>
+  <p class="en-note">Instagram calendar (iPhone, iPad, Android) shows posts you published on Instagram in the Scripts calendar. Connecting is optional and works only with professional (creator or business) accounts. Connecting opens Meta's login window (log in with Instagram or Facebook); only the Instagram accounts and permissions you approve are shared, and neither the app nor our server sees your password. Our server (Cloudflare) performs one step only — exchanging the one-time code from Meta for an access token, which needs the app secret — and does not store or log the code or token. The access token is kept in the device's secure storage (Keychain on iPhone, encrypted with the Android Keystore on Android) and the fetched data only in the app's folder: username, display name, profile picture, follower and post counts, and for each post its date, caption, type, thumbnail, link, like, comment and view counts and paid-partnership label. Thumbnails are downscaled and saved on the device. The app requests this data directly from Meta (graph.facebook.com), not through our server. It is used only to show posts, ad labels, monthly views and follower trends in the calendar — never for advertising, marketing or sharing with others. Meta's login may list a messaging permission, but the app never reads or sends direct messages. Disconnecting an account in the app immediately deletes its token, post data and thumbnails from the device; you can also remove Croffle in Instagram settings › Apps and websites. Data deletion requests from Meta return a confirmation code, as our server holds no Instagram data. The iPhone and iPad apps may count connection successes and failures in the statistics in §3, without usernames or post content.</p>
+
   <p>개발자: Ohtt · 연락처: <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> · 웹사이트: <a href="https://www.ohttne.com/">https://www.ohttne.com/</a></p>
 
 </div>
