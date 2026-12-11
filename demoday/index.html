@@ -13,14 +13,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.ohttne.com/demoday/">
 <meta name="theme-color" content="#7c6e27">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Rubik:wght@800;900&family=Space+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Special+Elite&text=%EB%8F%8C%EC%9E%A1%EC%9D%B4%EA%BC%B4%EA%B9%9DLINEUP&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
+<link rel="preload" href="fonts/hangulim-bold-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="paper.webp" as="image">
 <style>
+  /* 한굴림체 Bold(AI올컷, SIL OFL 1.1) — 이 페이지 글자만 남긴 판(영문·숫자·팀 이름·예매하러 가기), 라이선스는 fonts/OFL.txt */
+  @font-face { font-family: "HanGulim"; font-weight: 700; font-display: swap; src: url("fonts/hangulim-bold-2.woff2") format("woff2"); }
   /* Layout: 공연 포스터를 오려 붙인 스크랩 — 포스터 종이(paper.webp) 위에 크림 쪽지·겨자색 테이프·검은 띠를 붙인 한 줄 세로판.
-     제목은 포스터 글자를 잘라 낸 그림(title/), 큰 제목 Rubik·Black Han Sans, 본문 IBM Plex Sans KR, 맨 끝 띠 Space Mono.
+     제목은 포스터 글자를 잘라 낸 그림(title/), 큰 제목·티켓·랜섬 글자 한굴림체 Bold, 정보 글 SUIT.
      움직임: 쪽지가 화면에 들어오면 '탁' 붙고, 누르면 살짝 펄럭. 제목 글자는 처음에 하나씩 붙고 누르면 튐. */
   :root {
     --bg: #7c6e27;
@@ -29,8 +30,8 @@
     --ink: #3b3110;
     --ink-soft: #6e6230;
     --black: #29250c;
-    --head: "Rubik", "Black Han Sans", system-ui, sans-serif;
-    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --head: "HanGulim", "SUIT", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --body: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     color-scheme: light;
   }
   * { box-sizing: border-box; min-width: 0; }
@@ -99,32 +100,31 @@
     0% { transform: none; } 35% { transform: translateY(-14%) rotate(var(--hr, -8deg)); } 100% { transform: none; }
   }
   .when { display: grid; justify-items: center; gap: 12px; margin-top: clamp(28px, 7vw, 44px); }
-  .when .pp { font-family: var(--head); font-weight: 800; padding: 6px 18px 5px; line-height: 1.2; }
+  .when .pp { font-family: var(--body); font-weight: 800; padding: 6px 18px 5px; line-height: 1.2; letter-spacing: -.01em; }
   .when .d { font-size: clamp(26px, 7.4vw, 36px); --r: -1.5deg; --fr: -7deg; margin-right: 8%; }
   .when .t { font-size: clamp(21px, 6vw, 29px); --r: .8deg; --fr: 6deg; margin-left: 8%; }
   .when .row { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
   .when .row .pp { font-family: var(--body); font-weight: 500; font-size: 19px; padding: 4px 14px; }
   .when .open { --r: -1deg; }
-  .when .dd { --r: 3deg; font-family: "Space Mono", monospace !important; font-weight: 700 !important; font-size: 15px !important; letter-spacing: .08em; }
+  .when .dd { --r: 3deg; font-family: var(--head) !important; font-weight: 700 !important; font-size: 19px !important; }
 
   /* ---------- 라인업 ---------- */
   .ransom { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: clamp(84px, 20vw, 120px) 0 clamp(48px, 12vw, 64px); }
   .ransom .pp {
-    font-size: clamp(34px, 10vw, 46px); line-height: 1; padding: 6px 9px 4px; min-width: 1.05em; text-align: center;
-    font-family: "Rubik", sans-serif; font-weight: 900;
+    font-size: clamp(26px, 7.4vw, 36px); line-height: 1; padding: 6px 8px 4px; min-width: 1.15em; text-align: center;
+    font-family: var(--head); font-weight: 700;
   }
-  .ransom .gap { width: 16px; }
-  .ransom .se { font-family: "Special Elite", monospace; font-weight: 400; }
-  .ransom .bh { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
+  .ransom .gap { width: 12px; }
+  .ransom .se { font-family: var(--body); font-weight: 400; }
+  .ransom .bh { font-family: var(--body); font-weight: 800; }
 
   .band { margin-bottom: clamp(60px, 15vw, 84px); }
   .band.r { text-align: right; }
   .big {
-    font-family: var(--head); font-weight: 900; color: var(--cream);
-    font-size: clamp(54px, 16vw, 88px); line-height: .92; letter-spacing: -.01em;
+    font-family: var(--head); font-weight: 700; color: var(--cream);
+    font-size: clamp(42px, 13.4vw, 74px); line-height: 1; letter-spacing: -.02em; white-space: nowrap;
     margin: 0 0 14px; filter: url(#ripText);
   }
-  .big.ko { font-family: "Black Han Sans", sans-serif; font-weight: 400; letter-spacing: 0; }
   .who { display: inline-flex; flex-wrap: wrap; gap: 2px .55em; font-weight: 700; font-size: clamp(14px, 4vw, 17px); padding: 5px 12px; --r: -.6deg; }
   .band.r .who { justify-content: flex-end; }
   .band.r .who { --r: .8deg; }
@@ -164,19 +164,20 @@
   }
   .ticket:hover { translate: 0 -4px; }
   .ticket:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
-  .tk-main { flex: 1; display: flex; align-items: baseline; gap: 10px; padding: 30px 12px 30px clamp(18px, 5vw, 28px); font-family: var(--head); font-weight: 900; }
-  .tk-main b { font-size: clamp(34px, 10vw, 46px); line-height: 1; }
-  .tk-main span { font-size: clamp(19px, 5.4vw, 25px); }
+  .tk-main { flex: 1; display: flex; align-items: baseline; gap: 10px; padding: 30px 12px 30px clamp(18px, 5vw, 28px); font-family: var(--head); font-weight: 700; }
+  .tk-main b { font-size: clamp(26px, 7.6vw, 38px); line-height: 1; letter-spacing: -.03em; }
+  .tk-main .cm { font-family: var(--body); font-size: 1em; }
+  .tk-main > span { font-size: clamp(14px, 4vw, 19px); }
   .tk-stub {
     width: clamp(112px, 33%, 160px); flex: none; display: grid; place-content: center; text-align: center;
     border-left: 2.5px dashed rgba(59, 49, 16, .75); margin-block: 18px;
-    font-family: var(--head); font-weight: 900;
+    font-family: var(--head); font-weight: 700;
   }
-  .tk-stub b { font-size: clamp(30px, 8.6vw, 40px); line-height: 1; }
-  .tk-stub span { font-weight: 800; font-size: 12px; margin-top: 6px; letter-spacing: .02em; }
+  .tk-stub b { font-size: clamp(22px, 6.2vw, 31px); line-height: 1; letter-spacing: -.03em; }
+  .tk-stub span { font-family: var(--body); font-weight: 800; font-size: 12px; margin-top: 6px; letter-spacing: .02em; }
   .ticket .go {
     position: absolute; right: -6px; bottom: -22px; z-index: 2;
-    font-weight: 700; font-size: 15px; padding: 5px 12px; --c: var(--cream); rotate: 3deg;
+    font-family: var(--body); font-weight: 800; font-size: 15px; padding: 5px 12px; --c: var(--cream); rotate: 3deg;
   }
   .hint { margin: 26px 0 0; font-size: 15px; font-weight: 500; }
 
@@ -184,7 +185,7 @@
   .notice-sec { margin-top: clamp(84px, 20vw, 110px); }
   .notice { display: block; margin-top: 26px; padding: 34px clamp(18px, 6vw, 30px) 30px; --r: .5deg; }
   .notice .tape { top: -10px; left: 22px; rotate: -3deg; width: 90px; }
-  .place { font-family: var(--head); font-weight: 800; font-size: clamp(26px, 7.6vw, 34px); line-height: 1.1; margin: 0; }
+  .place { font-family: var(--head); font-weight: 700; font-size: clamp(19px, 5.4vw, 26px); line-height: 1.1; margin: 0; }
   .place-ko { font-size: 14px; color: var(--ink-soft); margin: 6px 0 2px; }
   .addr { font-weight: 700; font-size: 17px; margin: 0; }
   .walk { font-size: 15px; margin: 2px 0 0; color: var(--ink-soft); }
@@ -194,7 +195,7 @@
 
   /* ---------- 끝 ---------- */
   .ex { display: grid; justify-items: center; gap: 4px; margin: clamp(80px, 20vw, 110px) 0 0; padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
-  .ex .pp { font-family: "Space Mono", monospace; font-weight: 700; font-size: clamp(22px, 6.4vw, 30px); letter-spacing: .16em; padding: 6px 16px; }
+  .ex .pp { font-family: var(--head); font-weight: 700; font-size: clamp(19px, 5.4vw, 26px); letter-spacing: .1em; padding: 6px 16px; }
   .ex .a { --r: -2deg; margin-right: 12%; }
   .ex .b { --r: 1.5deg; margin-left: 16%; }
 
@@ -203,7 +204,7 @@
     position: fixed; z-index: 40;
     right: max(16px, env(safe-area-inset-right, 0px));
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    text-decoration: none; font-weight: 700; font-size: 17px; padding: 10px 18px;
+    text-decoration: none; font-weight: 800; font-size: 17px; padding: 10px 18px;
     rotate: -3deg; box-shadow: none;
     transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s;
   }
@@ -327,7 +328,7 @@
     <h2 class="big paste" id="tk-h" style="--fr:-5deg">TICKET</h2>
     <div class="ticket-wrap">
       <a class="pp ticket paste" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener" style="--d:.1s" aria-label="5,000원 티켓 예매하러 가기">
-        <span class="tk-main"><b>5,000</b><span>KRW</span></span>
+        <span class="tk-main"><b>5<span class="cm">,</span>000</b><span>KRW</span></span>
         <span class="tk-stub"><b>01.09</b><span>17:00 OPEN</span></span>
         <span class="pp go" aria-hidden="true">예매하기 ↗</span>
       </a>
