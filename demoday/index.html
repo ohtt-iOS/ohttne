@@ -4,541 +4,408 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo Day 2027</title>
-<meta name="description" content="2027년 1월 9일 오후 5시, Entenbach. MUTTN · 돌잡이 · RABBLE · 꼴깝 네 팀이 한 무대에 올라요.">
+<meta name="description" content="2027년 1월 9일(토) 17:30, 스튜디오 엔텐바흐. MUTTN · RABBLE · 돌잡이 · 꼴깝 네 팀이 한 무대에 올라요. 17:00 입장, 5,000원.">
 <meta property="og:title" content="Demo Day 2027">
-<meta property="og:description" content="2027년 1월 9일 오후 5시, Entenbach. MUTTN · 돌잡이 · RABBLE · 꼴깝 네 팀이 한 무대에 올라요.">
+<meta property="og:description" content="2027년 1월 9일(토) 17:30, 스튜디오 엔텐바흐. MUTTN · RABBLE · 돌잡이 · 꼴깝 네 팀이 한 무대에 올라요.">
 <meta property="og:image" content="https://www.ohttne.com/demoday/poster.jpg">
 <meta property="og:url" content="https://www.ohttne.com/demoday/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.ohttne.com/demoday/">
-<meta name="theme-color" content="#81742a">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
+<meta name="theme-color" content="#7c6e27">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Rubik:wght@800;900&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Special+Elite&text=%EB%8F%8C%EC%9E%A1%EC%9D%B4%EA%BC%B4%EA%B9%9DLINEUP&display=swap">
+<link rel="preload" href="paper.webp" as="image">
 <style>
-  /* Layout: 2027 포스터 결 — 얼룩진 올리브 종이 위에 크림색 한 가지. 제목은 포스터의 찢은 종이 글자를 그대로 잘라 낸 그림(title/), 나머지는 SUIT 한 가지. */
+  /* Layout: 공연 포스터를 오려 붙인 스크랩 — 포스터 종이(paper.webp) 위에 크림 쪽지·겨자색 테이프·검은 띠를 붙인 한 줄 세로판.
+     제목은 포스터 글자를 잘라 낸 그림(title/), 큰 제목 Rubik·Black Han Sans, 본문 IBM Plex Sans KR, 맨 끝 띠 Space Mono.
+     움직임: 쪽지가 화면에 들어오면 '탁' 붙고, 누르면 살짝 펄럭. 제목 글자는 처음에 하나씩 붙고 누르면 튐. */
   :root {
-    --paper: #81742a;
-    --paper-hi: #8f8233;
-    --paper-deep: #4f4510;
-    --cream: #fefabd;
-    --cream-dim: rgba(254, 250, 189, .66);
-    --cream-line: rgba(254, 250, 189, .42);
-    --sans: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    color-scheme: dark;
+    --bg: #7c6e27;
+    --cream: #fffac0;
+    --mustard: #cdbb4b;
+    --ink: #3b3110;
+    --ink-soft: #6e6230;
+    --black: #29250c;
+    --head: "Rubik", "Black Han Sans", system-ui, sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color-scheme: light;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; }
-  img { max-width: 100%; }
-  html { overflow-x: clip; background: var(--paper-hi); }
+  * { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg) url("paper.webp") 0 0 / 1050px 535px repeat; overflow-x: clip; }
   body {
-    color: var(--cream);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: clip;
+    margin: 0; color: var(--cream);
+    font: 16px/1.55 var(--body);
     -webkit-font-smoothing: antialiased;
-    word-break: keep-all;
+    word-break: keep-all; overflow-x: clip;
   }
-  /* 종이 얼룩: 큰 구름 무늬로 군데군데 어둡게 */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .25 0 0 0 0 .02 2.6 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
-    background-size: cover;
-  }
-  /* 고운 알갱이: 글자 뒤에만(포스터처럼 글자는 깨끗하게) */
-  .grain {
-    position: fixed; inset: 0; pointer-events: none; z-index: -1;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 0 .9 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    mix-blend-mode: multiply;
-    opacity: .45;
-  }
-  .wrap {
-    width: 100%;
-    max-width: 1180px;
-    margin-inline: auto;
-    padding-left: max(20px, env(safe-area-inset-left, 0px));
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
-  }
-  @media (min-width: 720px) {
-    .wrap { padding-left: max(64px, env(safe-area-inset-left, 0px)); padding-right: max(64px, env(safe-area-inset-right, 0px)); }
+  .col {
+    width: 100%; max-width: 600px; margin-inline: auto;
+    padding-left: max(22px, env(safe-area-inset-left, 0px));
+    padding-right: max(22px, env(safe-area-inset-right, 0px));
   }
 
-  /* ---------- 첫 화면: 포스터 한 장 ---------- */
-  .hero-in {
-    min-height: 100svh;
-    display: flex; flex-direction: column;
-    padding-top: clamp(28px, 5vw, 64px);
-    padding-bottom: clamp(32px, 5vw, 64px);
+  /* ---------- 종이 조각 ---------- */
+  .pp { position: relative; isolation: isolate; display: inline-block; color: var(--ink); }
+  .pp::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--c, var(--cream));
+    filter: url(#rip);
   }
-  .hero-top {
-    display: flex; justify-content: space-between; gap: 24px;
-    font-size: clamp(15px, 1.9vw, 22px); font-weight: 500; letter-spacing: .02em;
-    padding-inline: .4em;
+  .pp.m { --c: var(--mustard); }
+  .pp.k { --c: var(--black); color: var(--cream); }
+  .tape {
+    position: absolute; z-index: 2; width: 74px; height: 20px;
+    background: rgba(205, 187, 75, .9);
+    clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 2%, 30% 9%, 42% 0, 55% 8%, 66% 1%, 78% 9%, 88% 0, 95% 8%, 100% 2%, 98% 30%, 100% 55%, 97% 80%, 100% 100%, 90% 92%, 80% 100%, 68% 91%, 56% 100%, 44% 92%, 32% 100%, 22% 91%, 12% 100%, 4% 93%, 0 100%, 3% 70%, 0 45%, 2% 22%);
+    transform-origin: left center;
   }
-  .title {
-    position: relative;
-    width: min(100%, 82svh);
-    aspect-ratio: 1208 / 809;
-    margin: clamp(14px, 2.4vw, 28px) auto 0;
-    user-select: none;
+
+  /* 붙는 움직임 */
+  .paste { rotate: var(--r, 0deg); }
+  .anim .paste {
+    opacity: 0; translate: 0 18px; scale: 1.08;
+    rotate: calc(var(--r, 0deg) + var(--fr, 5deg));
+    transition: opacity .2s ease-out, translate .55s cubic-bezier(.2, 1.4, .4, 1), scale .55s cubic-bezier(.2, 1.4, .4, 1), rotate .55s cubic-bezier(.2, 1.4, .4, 1);
+    transition-delay: var(--d, 0s);
   }
+  .anim .paste.in { opacity: 1; translate: 0 0; scale: 1; rotate: var(--r, 0deg); }
+  .anim .paste .tape { scale: 0 1; transition: scale .3s ease-out; transition-delay: calc(var(--d, 0s) + .35s); }
+  .anim .paste.in .tape { scale: 1 1; }
+  .wig { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wiggle { animation: wiggle .5s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes wiggle {
+    0% { transform: none; } 30% { transform: rotate(-3deg) scale(1.03); } 60% { transform: rotate(2deg); } 100% { transform: none; }
+  }
+
+  /* ---------- 첫 화면 ---------- */
+  .hero { padding-top: max(36px, calc(env(safe-area-inset-top, 0px) + 24px)); padding-bottom: 24px; }
+  .title { position: relative; width: 100%; aspect-ratio: 1208 / 809; margin: 0; user-select: none; }
   .ch {
-    position: absolute; height: auto;
-    left: var(--x); top: var(--t); width: var(--w);
-    transition: scale .35s cubic-bezier(.3, 1.6, .5, 1);
-    will-change: translate, rotate;
-    -webkit-user-drag: none;
+    position: absolute; height: auto; left: var(--x); top: var(--t); width: var(--w);
+    -webkit-user-drag: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .ch:hover { scale: 1.05; }
-  .hero-foot { margin-top: auto; padding-top: clamp(40px, 8vw, 96px); }
-  .hero-big {
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px;
-    font-weight: 700; font-size: clamp(26px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -.01em;
-    text-transform: uppercase; word-spacing: .12em;
+  .anim .ch:not(.landed) { animation: slap .5s cubic-bezier(.25, 1.3, .5, 1) both; animation-delay: calc(var(--i) * 85ms + 80ms); }
+  @keyframes slap {
+    from { opacity: 0; transform: scale(1.4) rotate(var(--fr, 8deg)); }
+    55% { opacity: 1; transform: scale(.95) rotate(0deg); }
+    to { opacity: 1; transform: none; }
   }
-  .hero-bands {
-    display: flex; justify-content: space-between; gap: 12px;
-    margin-top: clamp(14px, 2.2vw, 26px);
-    font-size: clamp(15px, 2vw, 24px); font-weight: 500; letter-spacing: .02em;
+  .ch.hop { animation: hop .6s cubic-bezier(.3, 1.5, .5, 1); }
+  @keyframes hop {
+    0% { transform: none; } 35% { transform: translateY(-14%) rotate(var(--hr, -8deg)); } 100% { transform: none; }
   }
-
-  /* ---------- 흐르는 팀 이름 ---------- */
-  .marquee { overflow: hidden; padding-block: clamp(32px, 6vw, 72px); }
-  .track {
-    display: flex; gap: .5em; width: max-content; white-space: nowrap;
-    font-weight: 800;
-    font-size: clamp(52px, 9.5vw, 124px);
-    line-height: 1.1; letter-spacing: -.02em;
-    color: var(--cream);
-    will-change: translate;
-  }
-  .track .sep { font-weight: 400; font-size: .4em; align-self: center; opacity: .7; }
-  .track.ko { color: var(--cream-dim); translate: -40% 0; }
+  .when { display: grid; justify-items: center; gap: 12px; margin-top: clamp(28px, 7vw, 44px); }
+  .when .pp { font-family: var(--head); font-weight: 800; padding: 6px 18px 5px; line-height: 1.2; }
+  .when .d { font-size: clamp(26px, 7.4vw, 36px); --r: -1.5deg; --fr: -7deg; margin-right: 8%; }
+  .when .t { font-size: clamp(21px, 6vw, 29px); --r: .8deg; --fr: 6deg; margin-left: 8%; }
+  .when .row { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+  .when .row .pp { font-family: var(--body); font-weight: 500; font-size: 19px; padding: 4px 14px; }
+  .when .open { --r: -1deg; }
+  .when .dd { --r: 3deg; font-family: "Space Mono", monospace !important; font-weight: 700 !important; font-size: 15px !important; letter-spacing: .08em; }
 
   /* ---------- 라인업 ---------- */
-  .lineup { padding-block: clamp(56px, 10vw, 128px); }
-  .label {
-    font-weight: 600; font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
-    margin: 0 0 clamp(24px, 4vw, 40px); color: var(--cream-dim);
+  .ransom { display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; margin: clamp(84px, 20vw, 120px) 0 clamp(48px, 12vw, 64px); }
+  .ransom .pp {
+    font-size: clamp(34px, 10vw, 46px); line-height: 1; padding: 6px 9px 4px; min-width: 1.05em; text-align: center;
+    font-family: "Rubik", sans-serif; font-weight: 900;
   }
-  .bands { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.6vw, 28px); }
-  .band {
-    display: grid;
-    grid-template-columns: auto minmax(40px, 1fr) auto;
-    align-items: center;
-    column-gap: clamp(14px, 2.4vw, 32px);
-    --p: 1;
-  }
-  .band-name {
-    font-weight: 700;
-    font-size: clamp(22px, 3vw, 34px);
-    line-height: 1.2;
-    margin: 0;
-    display: flex; align-items: baseline; gap: 10px;
-  }
-  .band-name small {
-    font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--cream-dim);
-    font-variant-numeric: tabular-nums;
-  }
-  .rule {
-    height: 1.5px; background: var(--cream-line);
-    transform-origin: left center;
-    transform: scaleX(var(--p));
-  }
-  .members {
-    display: flex; flex-wrap: wrap; justify-content: flex-end;
-    gap: 6px clamp(16px, 2.2vw, 30px);
-    margin: 0; padding: 0; list-style: none;
-    font-size: clamp(17px, 2.1vw, 25px);
-    font-weight: 400;
-    min-width: 0;
-  }
-  .members li {
-    translate: calc((1 - var(--p)) * (24px + var(--i) * 4px)) 0;
-    transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1);
-  }
-  .members li:hover { rotate: -6deg; }
-  @media (max-width: 760px) {
-    .band { grid-template-columns: auto 1fr; row-gap: 10px; }
-    .members { grid-column: 1 / -1; justify-content: flex-start; }
-  }
+  .ransom .gap { width: 16px; }
+  .ransom .se { font-family: "Special Elite", monospace; font-weight: 400; }
+  .ransom .bh { font-family: "Black Han Sans", sans-serif; font-weight: 400; }
 
-  /* ---------- 셋리스트 ---------- */
-  .sets { padding-block: clamp(40px, 8vw, 96px); }
-  .timeline {
-    list-style: none; margin: 0; padding: 0 0 0 clamp(18px, 3vw, 28px);
-    position: relative; display: grid; gap: 0;
-    --fill: 0;
+  .band { margin-bottom: clamp(60px, 15vw, 84px); }
+  .band.r { text-align: right; }
+  .big {
+    font-family: var(--head); font-weight: 900; color: var(--cream);
+    font-size: clamp(54px, 16vw, 88px); line-height: .92; letter-spacing: -.01em;
+    margin: 0 0 14px; filter: url(#ripText);
   }
-  .timeline::before, .timeline::after {
-    content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  .big.ko { font-family: "Black Han Sans", sans-serif; font-weight: 400; letter-spacing: 0; }
+  .who { display: inline-flex; flex-wrap: wrap; gap: 2px .55em; font-weight: 700; font-size: clamp(14px, 4vw, 17px); padding: 5px 12px; --r: -.6deg; }
+  .band.r .who { justify-content: flex-end; }
+  .band.r .who { --r: .8deg; }
+  .card {
+    display: block; text-align: left; margin-top: 26px; padding: 34px clamp(18px, 6vw, 30px) 28px;
+    --r: .4deg;
   }
-  .timeline::before { background: var(--cream-line); opacity: .5; }
-  .timeline::after { background: var(--cream); transform-origin: top; transform: scaleY(var(--fill)); }
-  .slot {
-    display: grid; grid-template-columns: clamp(92px, 14vw, 170px) minmax(0, 1fr);
-    gap: clamp(12px, 3vw, 40px); padding-block: clamp(20px, 3vw, 32px);
-    position: relative;
+  .band.r .card { --r: -.5deg; }
+  .card .tag {
+    position: absolute; top: -14px; left: 18px; z-index: 2;
+    font-weight: 500; font-size: 19px; line-height: 1; padding: 7px 12px; --c: var(--mustard);
+    rotate: -1.5deg;
   }
-  .slot::before {
-    content: ""; position: absolute; left: calc(-1 * clamp(18px, 3vw, 28px) - 5px); top: calc(clamp(20px, 3vw, 32px) + 10px);
-    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--cream-dim);
-    transition: background .3s, border-color .3s;
-  }
-  .slot.on::before { background: var(--cream); border-color: var(--cream); }
-  .slot-time b { display: block; font-weight: 600; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .slot-time span { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--cream-dim); }
-  .slot-name {
-    margin: 0 0 14px; font-weight: 800; letter-spacing: -.02em;
-    font-size: clamp(36px, 5.6vw, 68px); line-height: 1;
-    transition: translate .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s;
-  }
-  .slot:not(.on) .slot-name { translate: 0 6px; opacity: .6; }
-  .songs { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
-  .songs li {
-    counter-increment: s;
-    display: grid; grid-template-columns: 1.8em minmax(0, 1fr); column-gap: 6px;
-    color: var(--cream-dim); transition: color .3s;
-  }
-  .songs li::before {
-    content: counter(s); grid-row: 1 / span 2;
-    font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: .7;
-    padding-top: .35em;
-  }
-  .song { font-weight: 700; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
-  .artist { font-size: 14px; line-height: 1.4; opacity: .8; }
-  .slot.on .songs li { color: var(--cream); }
-  .pause { padding-block: 4px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-dim); }
-  .pause span { border: 1.5px dashed var(--cream-line); border-radius: 999px; padding: 4px 12px; display: inline-block; }
+  .band.r .card .tag { left: auto; right: 18px; rotate: 1.5deg; }
+  .card .tape { top: -9px; right: 22px; rotate: 3deg; }
+  .band.r .card .tape { right: auto; left: 22px; rotate: -4deg; }
+  .songs { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 13px; }
+  .songs li { counter-increment: s; display: grid; grid-template-columns: 1.6em minmax(0, 1fr); }
+  .songs li::before { content: counter(s); grid-row: 1 / span 2; font-weight: 500; font-size: 14px; color: var(--ink-soft); padding-top: .2em; }
+  .song { font-weight: 700; font-size: 17px; line-height: 1.35; }
+  .artist { font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+  .break { display: flex; justify-content: center; margin: -20px 0 clamp(60px, 15vw, 84px); }
+  .break .pp { font-weight: 500; font-size: 18px; padding: 5px 16px; --r: -1deg; }
 
-  /* ---------- 예매 ---------- */
+  /* ---------- 티켓 ---------- */
+  .ticket-wrap { margin-top: 20px; }
   .ticket {
-    padding-block: clamp(40px, 7vw, 88px) clamp(48px, 8vw, 96px); display: flex; justify-content: center;
-    padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+    display: flex; align-items: stretch; width: 100%; text-decoration: none;
+    --c: var(--mustard); --cx: calc(100% - clamp(112px, 33%, 160px)); --r: -1deg;
+    transition: translate .3s cubic-bezier(.3, 1.6, .5, 1);
   }
-  .ticket-btn {
-    --notch: 18px;
-    position: relative; display: flex; align-items: stretch;
-    width: min(100%, 640px);
-    color: var(--paper-deep); text-decoration: none;
-    background: var(--cream);
-    border-radius: 22px;
-    -webkit-mask: radial-gradient(circle var(--notch) at var(--cut-at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-                  radial-gradient(circle var(--notch) at var(--cut-at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle var(--notch) at var(--cut-at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-                  radial-gradient(circle var(--notch) at var(--cut-at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-    --cut-at: calc(100% - clamp(96px, 22vw, 150px));
-    rotate: -2.5deg;
-    animation: bob 2.6s ease-in-out infinite;
-    transition: background .2s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
+  .ticket::before {
+    -webkit-mask: radial-gradient(circle 13px at var(--cx) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 13px at var(--cx) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle 13px at var(--cx) 0, #0000 96%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle 13px at var(--cx) 100%, #0000 96%, #000) bottom / 100% 51% no-repeat;
   }
-  .ticket-btn:hover { background: #fffde0; scale: 1.04; animation-play-state: paused; }
-  .ticket-btn:active { scale: .97; }
-  .ticket-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
-  .ticket-main {
-    flex: 1; min-width: 0;
-    padding: clamp(22px, 4vw, 34px) clamp(16px, 3vw, 28px) clamp(22px, 4vw, 34px) clamp(20px, 4vw, 36px);
-    display: grid; gap: 6px;
+  .ticket:hover { translate: 0 -4px; }
+  .ticket:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
+  .tk-main { flex: 1; display: flex; align-items: baseline; gap: 10px; padding: 30px 12px 30px clamp(18px, 5vw, 28px); font-family: var(--head); font-weight: 900; }
+  .tk-main b { font-size: clamp(34px, 10vw, 46px); line-height: 1; }
+  .tk-main span { font-size: clamp(19px, 5.4vw, 25px); }
+  .tk-stub {
+    width: clamp(112px, 33%, 160px); flex: none; display: grid; place-content: center; text-align: center;
+    border-left: 2.5px dashed rgba(59, 49, 16, .75); margin-block: 18px;
+    font-family: var(--head); font-weight: 900;
   }
-  .ticket-main small { font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
-  .ticket-main b {
-    font-weight: 800; letter-spacing: -.02em;
-    font-size: clamp(24px, 6vw, 42px); line-height: 1.05; white-space: nowrap;
+  .tk-stub b { font-size: clamp(30px, 8.6vw, 40px); line-height: 1; }
+  .tk-stub span { font-weight: 800; font-size: 12px; margin-top: 6px; letter-spacing: .02em; }
+  .ticket .go {
+    position: absolute; right: -6px; bottom: -22px; z-index: 2;
+    font-weight: 700; font-size: 15px; padding: 5px 12px; --c: var(--cream); rotate: 3deg;
   }
-  .ticket-stub {
-    width: clamp(96px, 22vw, 150px); flex: none;
-    position: relative;
-    display: grid; place-items: center; align-content: center; gap: 2px;
-    font-weight: 700; text-align: center; line-height: 1.05;
-  }
-  .ticket-stub::before {
-    content: ""; position: absolute; left: -3px; top: 20px; bottom: 20px; width: 6px;
-    background: radial-gradient(circle at 3px 3px, var(--paper-deep) 2.6px, #0000 3px) 0 0 / 6px 11px repeat-y;
-    opacity: .7;
-  }
-  .ticket-stub .d { font-size: clamp(26px, 5vw, 38px); font-variant-numeric: tabular-nums; }
-  .ticket-stub .m { font-size: 12px; letter-spacing: .16em; }
-  .ticket-stub svg { width: 22px; height: 22px; margin-top: 8px; transition: translate .25s; }
-  .ticket-btn:hover .ticket-stub svg { translate: 3px -3px; }
-  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  .hint { margin: 26px 0 0; font-size: 15px; font-weight: 500; }
 
-  /* 떠 있는 예매 단추 */
-  .float-ticket {
+  /* ---------- 안내 ---------- */
+  .notice-sec { margin-top: clamp(84px, 20vw, 110px); }
+  .notice { display: block; margin-top: 26px; padding: 34px clamp(18px, 6vw, 30px) 30px; --r: .5deg; }
+  .notice .tape { top: -10px; left: 22px; rotate: -3deg; width: 90px; }
+  .place { font-family: var(--head); font-weight: 800; font-size: clamp(26px, 7.6vw, 34px); line-height: 1.1; margin: 0; }
+  .place-ko { font-size: 14px; color: var(--ink-soft); margin: 6px 0 2px; }
+  .addr { font-weight: 700; font-size: 17px; margin: 0; }
+  .walk { font-size: 15px; margin: 2px 0 0; color: var(--ink-soft); }
+  .rules { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; font-size: 15.5px; font-weight: 500; }
+  .rules li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); }
+  .rules li::before { content: "—"; }
+
+  /* ---------- 끝 ---------- */
+  .ex { display: grid; justify-items: center; gap: 4px; margin: clamp(80px, 20vw, 110px) 0 0; padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+  .ex .pp { font-family: "Space Mono", monospace; font-weight: 700; font-size: clamp(22px, 6.4vw, 30px); letter-spacing: .16em; padding: 6px 16px; }
+  .ex .a { --r: -2deg; margin-right: 12%; }
+  .ex .b { --r: 1.5deg; margin-left: 16%; }
+
+  /* 떠 있는 예매 쪽지 */
+  .float {
     position: fixed; z-index: 40;
     right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 13px 18px 12px 18px;
-    background: var(--cream); color: var(--paper-deep);
-    border-radius: 999px; text-decoration: none;
-    font-weight: 800; font-size: 18px; line-height: 1;
-    box-shadow: 0 5px 0 var(--paper-deep), 0 10px 24px rgba(40, 34, 0, .35);
-    rotate: 3deg;
-    transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    text-decoration: none; font-weight: 700; font-size: 17px; padding: 10px 18px;
+    rotate: -3deg; box-shadow: none;
+    transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s;
   }
-  .float-ticket span { font-weight: 400; font-size: 17px; }
-  .float-ticket:hover { scale: 1.06; }
-  .float-ticket:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
-  .float-ticket.away { translate: 0 140%; opacity: 0; pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { .ticket-btn { animation: none; } }
-
-  /* ---------- 언제 · 어디서 ---------- */
-  .when { padding-block: clamp(56px, 10vw, 128px) clamp(40px, 6vw, 72px); }
-  .when-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 48px);
-    border-top: 1.5px solid var(--cream-line);
-    padding-top: clamp(24px, 3vw, 36px);
-    margin: 0;
-  }
-  .when-grid dt { font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-dim); }
-  .when-grid dd { margin: 8px 0 0; font-weight: 600; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.1; text-transform: uppercase; }
-  @media (max-width: 640px) { .when-grid { grid-template-columns: 1fr; } }
-
-  .count {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px;
-    margin-top: clamp(56px, 9vw, 120px);
-  }
-  .count-num {
-    font-weight: 800; letter-spacing: -.03em;
-    font-size: clamp(80px, 15vw, 196px); line-height: .9;
-    font-variant-numeric: tabular-nums;
-  }
-
-  footer { padding-block: 48px 56px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cream-dim); }
+  .float::after { content: ""; position: absolute; inset: 6px -4px -6px 4px; z-index: -2; background: rgba(41, 37, 12, .35); filter: blur(6px); }
+  .float.away { translate: 0 160%; opacity: 0; pointer-events: none; }
+  .float:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .ch, .members li { transition: none; }
+    .wiggle, .ch.hop { animation: none; }
+    .float, .ticket { transition: none; }
   }
 </style>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
+  <filter id="rip" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="5" />
+    <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+  <filter id="ripText" x="-4%" y="-6%" width="108%" height="112%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="8" />
+    <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
 
-<header class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-top">
-      <span>VOL. 1</span>
-      <span>2027</span>
-    </div>
+<header class="hero col">
+  <h1 class="title" aria-label="Demo Day">
+    <img class="ch" src="title/d1.png" alt="" style="--x:-0.911%;--t:-0.618%;--w:26.904%;--i:0;--fr:-10deg;--hr:-9deg">
+    <img class="ch" src="title/e.png" alt="" style="--x:26.738%;--t:-0.742%;--w:17.384%;--i:1;--fr:8deg;--hr:7deg">
+    <img class="ch" src="title/m.png" alt="" style="--x:46.358%;--t:-0.371%;--w:28.974%;--i:2;--fr:-6deg;--hr:-6deg">
+    <img class="ch" src="title/o.png" alt="" style="--x:77.318%;--t:-1.36%;--w:23.593%;--i:3;--fr:11deg;--hr:9deg">
+    <img class="ch" src="title/d2.png" alt="" style="--x:33.113%;--t:49.073%;--w:26.987%;--i:4;--fr:-8deg;--hr:-8deg">
+    <img class="ch" src="title/a.png" alt="" style="--x:60.762%;--t:52.287%;--w:18.295%;--i:5;--fr:9deg;--hr:10deg">
+    <img class="ch" src="title/y.png" alt="" style="--x:57.699%;--t:54.265%;--w:42.219%;--i:6;--fr:-7deg;--hr:-6deg">
+  </h1>
 
-    <h1 class="title" aria-label="Demo Day">
-      <img class="ch" src="title/d1.png" alt="" style="--x:-0.911%;--t:-0.618%;--w:26.904%" data-dx="-60" data-dy="-40" data-spin="-14">
-      <img class="ch" src="title/e.png" alt="" style="--x:26.738%;--t:-0.742%;--w:17.384%" data-dx="-20" data-dy="60" data-spin="22">
-      <img class="ch" src="title/m.png" alt="" style="--x:46.358%;--t:-0.371%;--w:28.974%" data-dx="15" data-dy="-90" data-spin="-18">
-      <img class="ch" src="title/o.png" alt="" style="--x:77.318%;--t:-1.36%;--w:23.593%" data-dx="70" data-dy="20" data-spin="30">
-      <img class="ch" src="title/d2.png" alt="" style="--x:33.113%;--t:49.073%;--w:26.987%" data-dx="-50" data-dy="50" data-spin="12">
-      <img class="ch" src="title/a.png" alt="" style="--x:60.762%;--t:52.287%;--w:18.295%" data-dx="10" data-dy="110" data-spin="-26">
-      <img class="ch" src="title/y.png" alt="" style="--x:57.699%;--t:54.265%;--w:42.219%" data-dx="80" data-dy="70" data-spin="20">
-    </h1>
-
-    <div class="hero-foot">
-      <div class="hero-big"><span>Jan 09 5PM</span><span>Entenbach</span></div>
-      <div class="hero-bands"><span>MUTTN</span><span>RABBLE</span><span>돌잡이</span><span>꼴깝</span></div>
+  <div class="when">
+    <span class="pp d paste wig" style="--d:.7s">2027. 1. 9 SAT</span>
+    <span class="pp t paste wig" style="--d:.82s">17:30 · ENTENBACH</span>
+    <div class="row">
+      <span class="pp m open paste wig" style="--d:.94s">17:00 입장 시작</span>
+      <span class="pp k dd paste wig" id="dday" style="--d:1.06s" hidden></span>
     </div>
   </div>
 </header>
 
-<main>
+<main class="col">
+  <h2 class="ransom" aria-label="Line up">
+    <span class="pp paste" style="--r:-6deg;--d:0s" aria-hidden="true">L</span>
+    <span class="pp m se paste" style="--r:4deg;--d:.06s" aria-hidden="true">I</span>
+    <span class="pp k bh paste" style="--r:-3deg;--d:.12s" aria-hidden="true">N</span>
+    <span class="pp paste" style="--r:5deg;--d:.18s" aria-hidden="true">E</span>
+    <span class="gap" aria-hidden="true"></span>
+    <span class="pp m paste" style="--r:-4deg;--d:.26s" aria-hidden="true">U</span>
+    <span class="pp k paste" style="--r:3deg;--d:.32s" aria-hidden="true">P</span>
+  </h2>
 
-  <section class="marquee" aria-hidden="true">
-    <div class="track" data-dir="-1">
-      <span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span><span>MUTTN</span><span class="sep">♪</span><span>RABBLE</span><span class="sep">♫</span>
-    </div>
-    <div class="track ko" data-dir="1">
-      <span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span><span>돌잡이</span><span class="sep">♫</span><span>꼴깝</span><span class="sep">♪</span>
-    </div>
-  </section>
-
-  <section class="lineup" aria-labelledby="lineup-label">
-    <div class="wrap">
-      <p class="label" id="lineup-label">Line-up · 4 bands</p>
-      <ol class="bands">
-        <li class="band">
-          <h2 class="band-name">MUTTN <small>06</small></h2>
-          <span class="rule" aria-hidden="true"></span>
-          <ul class="members">
-            <li style="--i:6">문대현</li><li style="--i:5">이소영</li><li style="--i:4">황동규</li><li style="--i:3">문수빈</li><li style="--i:2">정정빈</li><li style="--i:1">김민희</li>
-          </ul>
-        </li>
-        <li class="band">
-          <h2 class="band-name">돌잡이 <small>07</small></h2>
-          <span class="rule" aria-hidden="true"></span>
-          <ul class="members">
-            <li style="--i:7">이승휘</li><li style="--i:6">정유진</li><li style="--i:5">나승호</li><li style="--i:4">최유정</li><li style="--i:3">김병건</li><li style="--i:2">백대환</li><li style="--i:1">방수민</li>
-          </ul>
-        </li>
-        <li class="band">
-          <h2 class="band-name">RABBLE <small>05</small></h2>
-          <span class="rule" aria-hidden="true"></span>
-          <ul class="members">
-            <li style="--i:5">박채운</li><li style="--i:4">배석란</li><li style="--i:3">장강빈</li><li style="--i:2">이혜수</li><li style="--i:1">홍정아</li>
-          </ul>
-        </li>
-        <li class="band">
-          <h2 class="band-name">꼴깝 <small>05</small></h2>
-          <span class="rule" aria-hidden="true"></span>
-          <ul class="members">
-            <li style="--i:5">이윤지</li><li style="--i:4">한상민</li><li style="--i:3">김도은</li><li style="--i:2">이은한</li><li style="--i:1">최사라</li>
-          </ul>
-        </li>
+  <section class="band" aria-label="MUTTN">
+    <h3 class="big paste" style="--fr:-6deg">MUTTN</h3>
+    <div class="pp who paste wig" style="--d:.08s"><span>김민희</span><span>문대현</span><span>문수빈</span><span>이소영</span><span>정정빈</span><span>황동규</span></div>
+    <div class="pp card paste wig" style="--d:.14s">
+      <span class="pp tag">17:30 — 18:05</span><span class="tape" aria-hidden="true"></span>
+      <ol class="songs">
+        <li><span class="song">Drive It Like You Stole It</span><span class="artist">&lt;Sing Street&gt; OST</span></li>
+        <li><span class="song">Realize</span><span class="artist">실리카겔</span></li>
+        <li><span class="song">사랑으로</span><span class="artist">wave to earth</span></li>
+        <li><span class="song">See Your Eyes</span><span class="artist">잔나비</span></li>
+        <li><span class="song">Butter-Fly</span><span class="artist">전영호</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="sets" aria-labelledby="sets-label">
-    <div class="wrap">
-      <p class="label" id="sets-label">Setlist</p>
-      <ol class="timeline">
-        <li class="slot">
-          <div class="slot-time"><b>17:00</b><span>~ 17:30</span></div>
-          <div class="slot-body">
-            <h3 class="slot-name">MUTTN</h3>
-            <ol class="songs"><li><span class="song">Drive It Like You Stole It</span><span class="artist">Sing Street</span></li><li><span class="song">Realize</span><span class="artist">실리카겔</span></li><li><span class="song">사랑으로</span><span class="artist">wave to earth</span></li><li><span class="song">See Your Eyes</span><span class="artist">잔나비</span></li><li><span class="song">Butter-fly</span><span class="artist">전영호</span></li></ol>
-          </div>
-        </li>
-        <li class="pause"><span>Intermission · 10′</span></li>
-        <li class="slot">
-          <div class="slot-time"><b>17:40</b><span>~ 18:10</span></div>
-          <div class="slot-body">
-            <h3 class="slot-name">RABBLE</h3>
-            <ol class="songs"><li><span class="song">Love Never Felt So Good</span><span class="artist">Michael Jackson</span></li><li><span class="song">Antifreeze</span><span class="artist">백예린</span></li><li><span class="song">우리의 꿈</span><span class="artist">코요태</span></li><li><span class="song">바이, 썸머</span><span class="artist">아이유</span></li><li><span class="song">피차일반</span><span class="artist">음율</span></li></ol>
-          </div>
-        </li>
-        <li class="pause"><span>Intermission · 10′</span></li>
-        <li class="slot">
-          <div class="slot-time"><b>18:20</b><span>~ 18:50</span></div>
-          <div class="slot-body">
-            <h3 class="slot-name">돌잡이</h3>
-            <ol class="songs"><li><span class="song">Samurai Heart</span><span class="artist">SPYAIR</span></li><li><span class="song">Smile Boy</span><span class="artist">로이킴</span></li><li><span class="song">뭐라할까!</span><span class="artist">브리즈</span></li><li><span class="song">너를 보내고</span><span class="artist">YB</span></li><li><span class="song">Quasimodo</span><span class="artist">브로큰발렌타인</span></li></ol>
-          </div>
-        </li>
-        <li class="pause"><span>Intermission · 10′</span></li>
-        <li class="slot">
-          <div class="slot-time"><b>19:00</b><span>~ 19:30</span></div>
-          <div class="slot-body">
-            <h3 class="slot-name">꼴깝</h3>
-            <ol class="songs"><li><span class="song">잘 부탁드립니다</span></li><li><span class="song">Happy Day</span><span class="artist">체리필터</span></li><li><span class="song">Still Sunset</span><span class="artist">넬</span></li><li><span class="song">넌 내게 반했어</span><span class="artist">노브레인</span></li><li><span class="song">예술이야</span><span class="artist">싸이</span></li></ol>
-          </div>
-        </li>
+  <section class="band r" aria-label="RABBLE">
+    <h3 class="big paste" style="--fr:6deg">RABBLE</h3>
+    <div class="pp who paste wig" style="--d:.08s"><span>박채운</span><span>배석란</span><span>이혜수</span><span>장강빈</span><span>홍정아</span></div>
+    <div class="pp card paste wig" style="--d:.14s;--fr:-5deg">
+      <span class="pp tag">18:05 — 18:40</span><span class="tape" aria-hidden="true"></span>
+      <ol class="songs">
+        <li><span class="song">Love Never Felt So Good</span><span class="artist">Michael Jackson</span></li>
+        <li><span class="song">Antifreeze</span><span class="artist">백예린</span></li>
+        <li><span class="song">우리의 꿈</span><span class="artist">코요태</span></li>
+        <li><span class="song">바이, 썸머</span><span class="artist">아이유</span></li>
+        <li><span class="song">피차일반</span><span class="artist">음율</span></li>
       </ol>
     </div>
   </section>
 
-  <section class="when" aria-labelledby="when-label">
-    <div class="wrap">
-      <p class="label" id="when-label">When · Where</p>
-      <dl class="when-grid">
-        <div><dt>Date</dt><dd>Jan 9</dd></div>
-        <div><dt>Time</dt><dd>5 PM</dd></div>
-        <div><dt>Place</dt><dd>Entenbach</dd></div>
-      </dl>
+  <div class="break"><span class="pp m paste wig">18:40 · 쉬는 시간 10분</span></div>
 
-      <div class="count">
-        <span class="count-num" id="countNum">D-41</span>
-      </div>
+  <section class="band" aria-label="돌잡이">
+    <h3 class="big ko paste" style="--fr:-6deg">돌잡이</h3>
+    <div class="pp who paste wig" style="--d:.08s"><span>김병건</span><span>나승호</span><span>방수민</span><span>백대환</span><span>이승휘</span><span>정유진</span><span>최유정</span></div>
+    <div class="pp card paste wig" style="--d:.14s">
+      <span class="pp tag">18:50 — 19:25</span><span class="tape" aria-hidden="true"></span>
+      <ol class="songs">
+        <li><span class="song">Samurai Heart</span><span class="artist">SPYAIR</span></li>
+        <li><span class="song">Smile Boy</span><span class="artist">로이킴</span></li>
+        <li><span class="song">뭐라할까!</span><span class="artist">브리즈</span></li>
+        <li><span class="song">너를 보내고</span><span class="artist">YB</span></li>
+        <li><span class="song">Quasimodo</span><span class="artist">브로큰발렌타인</span></li>
+      </ol>
     </div>
   </section>
-  <section class="ticket" id="ticket">
-    <a class="ticket-btn" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">
-      <span class="ticket-main"><small>Demo Day 2027</small><b>예매하러 가기</b></span>
-      <span class="ticket-stub" aria-hidden="true">
-        <span class="d">01.09</span><span class="m">5 PM</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </span>
-    </a>
+
+  <section class="band r" aria-label="꼴깝">
+    <h3 class="big ko paste" style="--fr:6deg">꼴깝</h3>
+    <div class="pp who paste wig" style="--d:.08s"><span>김도은</span><span>이윤지</span><span>이은한</span><span>최사라</span><span>한상민</span></div>
+    <div class="pp card paste wig" style="--d:.14s;--fr:-5deg">
+      <span class="pp tag">19:25 — 20:00</span><span class="tape" aria-hidden="true"></span>
+      <ol class="songs">
+        <li><span class="song">잘 부탁드립니다</span><span class="artist">익스</span></li>
+        <li><span class="song">Happy Day</span><span class="artist">체리필터</span></li>
+        <li><span class="song">Still Sunset</span><span class="artist">넬</span></li>
+        <li><span class="song">넌 내게 반했어</span><span class="artist">노브레인</span></li>
+        <li><span class="song">예술이야</span><span class="artist">싸이</span></li>
+      </ol>
+    </div>
   </section>
+
+  <section class="ticket-sec" id="ticketSec" aria-labelledby="tk-h">
+    <h2 class="big paste" id="tk-h" style="--fr:-5deg">TICKET</h2>
+    <div class="ticket-wrap">
+      <a class="pp ticket paste" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener" style="--d:.1s" aria-label="5,000원 티켓 예매하러 가기">
+        <span class="tk-main"><b>5,000</b><span>KRW</span></span>
+        <span class="tk-stub"><b>01.09</b><span>17:00 OPEN</span></span>
+        <span class="pp go" aria-hidden="true">예매하기 ↗</span>
+      </a>
+    </div>
+    <p class="hint paste" style="--d:.2s;--fr:0deg">티켓을 누르면 예매 페이지로 가요.</p>
+  </section>
+
+  <section class="notice-sec" aria-labelledby="nt-h">
+    <h2 class="big paste" id="nt-h" style="--fr:5deg">NOTICE</h2>
+    <div class="pp notice paste wig" style="--d:.1s">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="place">Studio Entenbach</p>
+      <p class="place-ko">스튜디오 엔텐바흐</p>
+      <p class="addr">서울 마포구 동교로 178 지하 1층</p>
+      <p class="walk">홍대입구역 도보 2분</p>
+      <ul class="rules">
+        <li>주차가 어려우니 대중교통을 이용해 주세요.</li>
+        <li>외부 음식은 반입할 수 없어요.</li>
+        <li>꽃다발, 화환 등 축하 선물은 정중히 사양합니다.</li>
+        <li>이날 공연은 전체 촬영돼요. 촬영본에 관객의 모습이 담길 수 있어요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ex" aria-label="Exclusive on Jan 9">
+    <span class="pp k a paste" aria-hidden="true">EXCLUSIVE</span>
+    <span class="pp k b paste" style="--d:.12s" aria-hidden="true">ON JAN 9</span>
+  </footer>
 </main>
 
-<a class="float-ticket" id="floatTicket" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">예매하기 <span aria-hidden="true">♪</span></a>
-
-<footer>
-  <div class="wrap">
-    <span>Demo Day 2027</span>
-    <span>MUTTN · 돌잡이 · RABBLE · 꼴깝</span>
-  </div>
-</footer>
+<a class="pp float away" id="float" href="https://event-us.kr/muttn/event/141301" target="_blank" rel="noopener">예매하기 ↗</a>
 
 <script>
-(() => {
+{
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const floatBtn = document.getElementById('floatTicket');
-  if ('IntersectionObserver' in window) {
-    const seen = new Map();
-    const io = new IntersectionObserver(es => {
-      for (const e of es) seen.set(e.target, e.isIntersecting);
-      floatBtn.classList.toggle('away', [...seen.values()].some(Boolean));
-    }, { threshold: 0.2 });
-    io.observe(document.getElementById('ticket'));
-    io.observe(document.querySelector('.hero-foot'));
-  }
 
   // 공연까지 남은 날
-  const show = new Date(2027, 0, 9, 17, 0, 0);
-  const num = document.getElementById('countNum');
-  const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const days = Math.round((startOfDay(show) - startOfDay(new Date())) / 86400000);
-  num.textContent = days > 0 ? 'D-' + days : days === 0 ? 'D-DAY' : 'Thx!';
+  const show = new Date(2027, 0, 9);
+  const t = new Date();
+  const days = Math.round((show - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
+  const dd = document.getElementById('dday');
+  if (days >= 0) { dd.textContent = days === 0 ? 'D-DAY' : 'D-' + days; dd.hidden = false; }
 
-  if (reduce) { document.querySelectorAll('.slot').forEach(el => el.classList.add('on')); return; }
-
-  const hero = document.querySelector('.hero');
-  const drifters = [...document.querySelectorAll('[data-spin]')].map(el => ({
-    el, dx: +el.dataset.dx, dy: +el.dataset.dy, spin: +el.dataset.spin
-  }));
-  const marquee = document.querySelector('.marquee');
-  const tracks = [...document.querySelectorAll('.track')];
-  const bands = [...document.querySelectorAll('.band')];
-  const timeline = document.querySelector('.timeline');
-  const slots = [...document.querySelectorAll('.slot')];
-
-  let ticking = false;
-  function frame() {
-    ticking = false;
-    const y = scrollY, vh = innerHeight;
-
-    // 첫 화면: 글자와 음표가 제각각 흩어짐
-    const p = Math.min(Math.max(y, 0) / Math.max(hero.offsetHeight, 1), 1.3);
-    for (const d of drifters) {
-      d.el.style.translate = `${d.dx * p}px ${d.dy * p}px`;
-      d.el.style.rotate = `${d.spin * p}deg`;
-    }
-
-    // 팀 이름 띠: 스크롤 따라 서로 반대로 흐름
-    const mr = marquee.getBoundingClientRect();
-    if (mr.bottom > 0 && mr.top < vh) {
-      const t = (vh - mr.top) * 0.45;
-      tracks.forEach((tr, i) => {
-        const dir = +tr.dataset.dir;
-        tr.style.translate = dir < 0 ? `${-t}px 0` : `calc(-40% + ${t}px) 0`;
-      });
-    }
-
-    // 라인업: 줄이 그어지고 이름이 제자리로
-    // 셋리스트: 선이 내려오고 지금 보는 팀이 켜짐
-    const tr = timeline.getBoundingClientRect();
-    const f = Math.min(Math.max((vh * 0.55 - tr.top) / tr.height, 0), 1);
-    timeline.style.setProperty('--fill', f.toFixed(3));
-    for (const sl of slots) {
-      const r = sl.getBoundingClientRect();
-      sl.classList.toggle('on', r.top < vh * 0.6 && r.bottom > vh * 0.25);
-    }
-
-    for (const b of bands) {
-      const r = b.getBoundingClientRect();
-      const q = Math.min(Math.max((vh - r.top) / (vh * 0.55), 0.08), 1);
-      b.style.setProperty('--p', q.toFixed(3));
-    }
+  // 쪽지가 화면에 들어오면 붙음
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    const pasteIO = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); pasteIO.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.paste').forEach(el => pasteIO.observe(el));
   }
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  frame();
 
-})();
+  // 누르면 펄럭 · 제목 글자는 튐
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  document.addEventListener('pointerdown', e => {
+    if (reduce) return;
+    const ch = e.target.closest('.ch');
+    if (ch) { ch.classList.add('landed'); return replay(ch, 'hop'); }
+    const w = e.target.closest('.wig');
+    if (w) replay(w, 'wiggle');
+  });
+  document.addEventListener('animationend', e => {
+    if (e.animationName === 'slap') e.target.classList.add('landed');
+    else e.target.classList.remove('hop', 'wiggle');
+  });
+
+  // 떠 있는 예매 쪽지: 첫 화면과 티켓이 보일 땐 숨김
+  const float = document.getElementById('float');
+  if ('IntersectionObserver' in window) {
+    const seen = new Map();
+    const floatIO = new IntersectionObserver(es => {
+      for (const e of es) seen.set(e.target, e.isIntersecting);
+      float.classList.toggle('away', [...seen.values()].some(Boolean));
+    });
+    floatIO.observe(document.querySelector('.hero'));
+    floatIO.observe(document.getElementById('ticketSec'));
+  } else float.classList.remove('away');
+}
 </script>
-
 </body>
 </html>
