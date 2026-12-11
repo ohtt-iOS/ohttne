@@ -12,37 +12,27 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.ohttne.com/demoday/">
-<meta name="theme-color" content="#574638">
+<meta name="theme-color" content="#81742a">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gluten:wght@800&text=DemoDay&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/static/woff2/SUIT.css">
-<link rel="preload" href="fonts/hangulim-bold-2.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* 한굴림체 Bold(AI올컷, SIL OFL 1.1) — 이 페이지 글자만 남긴 판, 라이선스는 fonts/OFL.txt */
-  @font-face { font-family: "HanGulim"; font-weight: 700; font-display: swap; src: url("fonts/hangulim-bold-2.woff2") format("woff2"); }
-  /* Layout: 포스터 한 장을 세로로 펼친 결 — 갈색 종이 위 손글씨 초록 제목, 파란 정보 글. 한 가지 무드로 고정(어두운 종이). */
+  /* Layout: 2027 포스터 결 — 얼룩진 올리브 종이 위에 크림색 한 가지. 제목은 포스터의 찢은 종이 글자를 그대로 잘라 낸 그림(title/), 나머지는 SUIT 한 가지. */
   :root {
-    --paper: #574638;
-    --paper-deep: #4a3b2f;
-    --leaf: #6aa266;
-    --leaf-dim: #5a8c57;
-    --sky: #6aaac6;
-    --sky-line: rgba(106, 170, 198, .6);
-    --cream: #e7dcc8;
-    --title: "Gluten", "HanGulim", system-ui, sans-serif;
-    --hand: "HanGulim", "SUIT", "Apple SD Gothic Neo", system-ui, sans-serif;
+    --paper: #81742a;
+    --paper-hi: #8f8233;
+    --paper-deep: #4f4510;
+    --cream: #fefabd;
+    --cream-dim: rgba(254, 250, 189, .66);
+    --cream-line: rgba(254, 250, 189, .42);
     --sans: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   body { margin: 0; }
   img { max-width: 100%; }
-  html { overflow-x: clip; background: var(--paper); }
+  html { overflow-x: clip; background: var(--paper-hi); }
   body {
-    background: var(--paper);
-    color: var(--sky);
+    color: var(--cream);
     font-family: var(--sans);
     font-size: 16px;
     line-height: 1.6;
@@ -50,93 +40,87 @@
     -webkit-font-smoothing: antialiased;
     word-break: keep-all;
   }
-  /* 종이 결: 고운 알갱이 + 얼룩 */
+  /* 종이 얼룩: 큰 구름 무늬로 군데군데 어둡게 */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .25 0 0 0 0 .02 2.6 0 0 0 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+  /* 고운 알갱이: 글자 뒤에만(포스터처럼 글자는 깨끗하게) */
   .grain {
-    position: fixed; inset: 0; pointer-events: none; z-index: 50;
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 0 .9 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode: multiply;
-    opacity: .32;
+    opacity: .45;
   }
   .wrap {
     width: 100%;
     max-width: 1180px;
     margin-inline: auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
   }
   @media (min-width: 720px) {
-    .wrap { padding-left: max(56px, env(safe-area-inset-left, 0px)); padding-right: max(56px, env(safe-area-inset-right, 0px)); }
-  }
-  .meta {
-    font-weight: 800;
-    font-size: clamp(18px, 2.6vw, 30px);
-    line-height: 1.12;
-    letter-spacing: .01em;
-    text-transform: uppercase;
+    .wrap { padding-left: max(64px, env(safe-area-inset-left, 0px)); padding-right: max(64px, env(safe-area-inset-right, 0px)); }
   }
 
-  /* ---------- 첫 화면 ---------- */
-  .hero { position: relative; padding-block: clamp(28px, 5vw, 64px) clamp(48px, 8vw, 96px); }
-  .hero-top { display: flex; justify-content: space-between; gap: 24px; }
-  .hero-top .right { text-align: right; }
+  /* ---------- 첫 화면: 포스터 한 장 ---------- */
+  .hero-in {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    padding-top: clamp(28px, 5vw, 64px);
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
+  .hero-top {
+    display: flex; justify-content: space-between; gap: 24px;
+    font-size: clamp(15px, 1.9vw, 22px); font-weight: 500; letter-spacing: .02em;
+    padding-inline: .4em;
+  }
   .title {
     position: relative;
-    font-family: var(--title);
-    font-weight: 800;
-    color: var(--leaf);
-    font-size: min(31vw, 390px);
-    line-height: .86;
-    margin-block: clamp(40px, 9vw, 120px) 0;
-    margin-inline: auto;
-    width: fit-content;
+    width: min(100%, 82svh);
+    aspect-ratio: 1208 / 809;
+    margin: clamp(14px, 2.4vw, 28px) auto 0;
     user-select: none;
   }
-  .title .row { display: flex; align-items: flex-end; white-space: nowrap; }
-  .title .row + .row { padding-left: .62em; margin-top: .02em; }
   .ch {
-    display: inline-block;
-    filter: url(#roughBig);
-    transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+    position: absolute; height: auto;
+    left: var(--x); top: var(--t); width: var(--w);
     transition: scale .35s cubic-bezier(.3, 1.6, .5, 1);
     will-change: translate, rotate;
-    cursor: default;
+    -webkit-user-drag: none;
   }
-  .ch:hover { scale: 1.08; }
-  .note {
-    position: absolute;
-    width: .3em; height: auto;
-    color: var(--sky);
-    filter: url(#rough);
-    will-change: translate, rotate;
+  .ch:hover { scale: 1.05; }
+  .hero-foot { margin-top: auto; padding-top: clamp(40px, 8vw, 96px); }
+  .hero-big {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px;
+    font-weight: 700; font-size: clamp(26px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -.01em;
+    text-transform: uppercase; word-spacing: .12em;
   }
-  .note path, .note ellipse { fill: currentColor; }
-  .note .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-  .note-1 { right: -.2em; top: -.16em; }
-  .note-2 { right: -.22em; top: .98em; width: .34em; }
-
+  .hero-bands {
+    display: flex; justify-content: space-between; gap: 12px;
+    margin-top: clamp(14px, 2.2vw, 26px);
+    font-size: clamp(15px, 2vw, 24px); font-weight: 500; letter-spacing: .02em;
+  }
 
   /* ---------- 흐르는 팀 이름 ---------- */
-  .marquee { overflow: hidden; padding-block: clamp(24px, 5vw, 56px); }
+  .marquee { overflow: hidden; padding-block: clamp(32px, 6vw, 72px); }
   .track {
-    display: flex; gap: .4em; width: max-content; white-space: nowrap;
-    font-family: var(--hand);
-    font-weight: 700;
+    display: flex; gap: .5em; width: max-content; white-space: nowrap;
+    font-weight: 800;
     font-size: clamp(52px, 9.5vw, 124px);
-    line-height: 1.05;
-    color: var(--leaf);
+    line-height: 1.1; letter-spacing: -.02em;
+    color: var(--cream);
     will-change: translate;
   }
-  .track span { filter: url(#rough); }
-  .track .sep { color: var(--sky); font-size: .55em; align-self: center; }
-  .track.ko { color: var(--leaf-dim); translate: -40% 0; }
+  .track .sep { font-weight: 400; font-size: .4em; align-self: center; opacity: .7; }
+  .track.ko { color: var(--cream-dim); translate: -40% 0; }
 
   /* ---------- 라인업 ---------- */
   .lineup { padding-block: clamp(56px, 10vw, 128px); }
   .label {
-    font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
-    margin: 0 0 clamp(24px, 4vw, 40px);
+    font-weight: 600; font-size: 13px; letter-spacing: .18em; text-transform: uppercase;
+    margin: 0 0 clamp(24px, 4vw, 40px); color: var(--cream-dim);
   }
   .bands { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(18px, 2.6vw, 28px); }
   .band {
@@ -147,18 +131,18 @@
     --p: 1;
   }
   .band-name {
-    font-weight: 800;
+    font-weight: 700;
     font-size: clamp(22px, 3vw, 34px);
     line-height: 1.2;
     margin: 0;
     display: flex; align-items: baseline; gap: 10px;
   }
   .band-name small {
-    font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--sky);
-    opacity: .75; font-variant-numeric: tabular-nums;
+    font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--cream-dim);
+    font-variant-numeric: tabular-nums;
   }
   .rule {
-    height: 1.5px; background: var(--sky-line);
+    height: 1.5px; background: var(--cream-line);
     transform-origin: left center;
     transform: scaleX(var(--p));
   }
@@ -172,9 +156,9 @@
   }
   .members li {
     translate: calc((1 - var(--p)) * (24px + var(--i) * 4px)) 0;
-    transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1), color .2s;
+    transition: rotate .3s cubic-bezier(.3, 1.6, .5, 1);
   }
-  .members li:hover { rotate: -6deg; color: var(--leaf); }
+  .members li:hover { rotate: -6deg; }
   @media (max-width: 760px) {
     .band { grid-template-columns: auto 1fr; row-gap: 10px; }
     .members { grid-column: 1 / -1; justify-content: flex-start; }
@@ -190,8 +174,8 @@
   .timeline::before, .timeline::after {
     content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
   }
-  .timeline::before { background: var(--sky-line); opacity: .45; }
-  .timeline::after { background: var(--leaf); transform-origin: top; transform: scaleY(var(--fill)); }
+  .timeline::before { background: var(--cream-line); opacity: .5; }
+  .timeline::after { background: var(--cream); transform-origin: top; transform: scaleY(var(--fill)); }
   .slot {
     display: grid; grid-template-columns: clamp(92px, 14vw, 170px) minmax(0, 1fr);
     gap: clamp(12px, 3vw, 40px); padding-block: clamp(20px, 3vw, 32px);
@@ -199,36 +183,34 @@
   }
   .slot::before {
     content: ""; position: absolute; left: calc(-1 * clamp(18px, 3vw, 28px) - 5px); top: calc(clamp(20px, 3vw, 32px) + 10px);
-    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--sky);
+    width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--cream-dim);
     transition: background .3s, border-color .3s;
   }
-  .slot.on::before { background: var(--leaf); border-color: var(--leaf); }
-  .slot-time b { display: block; font-weight: 800; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1; color: var(--cream); font-variant-numeric: tabular-nums; }
-  .slot-time span { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .slot.on::before { background: var(--cream); border-color: var(--cream); }
+  .slot-time b { display: block; font-weight: 600; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .slot-time span { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--cream-dim); }
   .slot-name {
-    margin: 0 0 12px; font-family: var(--hand); font-weight: 700; color: var(--leaf);
-    font-size: clamp(36px, 5.6vw, 68px); line-height: 1; filter: url(#rough);
-    transition: translate .5s cubic-bezier(.3, 1.4, .5, 1);
+    margin: 0 0 14px; font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(36px, 5.6vw, 68px); line-height: 1;
+    transition: translate .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s;
   }
-  .slot:not(.on) .slot-name { translate: 0 6px; }
+  .slot:not(.on) .slot-name { translate: 0 6px; opacity: .6; }
   .songs { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
   .songs li {
     counter-increment: s;
     display: grid; grid-template-columns: 1.8em minmax(0, 1fr); column-gap: 6px;
-    color: var(--sky); transition: color .3s;
+    color: var(--cream-dim); transition: color .3s;
   }
   .songs li::before {
     content: counter(s); grid-row: 1 / span 2;
-    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; opacity: .7;
+    font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: .7;
     padding-top: .35em;
   }
-  .song { font-weight: 800; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
+  .song { font-weight: 700; font-size: clamp(17px, 2vw, 21px); line-height: 1.3; }
   .artist { font-size: 14px; line-height: 1.4; opacity: .8; }
   .slot.on .songs li { color: var(--cream); }
-  .slot.on .artist { color: var(--sky); opacity: 1; }
-  .pause { padding-block: 4px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
-  .pause span { border: 1.5px dashed var(--sky-line); border-radius: 999px; padding: 4px 12px; display: inline-block; }
-  .fine { margin: 24px 0 0; font-size: 13px; opacity: .75; }
+  .pause { padding-block: 4px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-dim); }
+  .pause span { border: 1.5px dashed var(--cream-line); border-radius: 999px; padding: 4px 12px; display: inline-block; }
 
   /* ---------- 예매 ---------- */
   .ticket {
@@ -240,36 +222,35 @@
     position: relative; display: flex; align-items: stretch;
     width: min(100%, 640px);
     color: var(--paper-deep); text-decoration: none;
-    background: var(--leaf);
+    background: var(--cream);
     border-radius: 22px;
-    -webkit-mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-                  radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-            mask: radial-gradient(circle var(--notch) at var(--cut) 0, #0000 98%, #000) top / 100% 51% no-repeat,
-                  radial-gradient(circle var(--notch) at var(--cut) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
-    --cut: calc(100% - clamp(96px, 22vw, 150px));
+    -webkit-mask: radial-gradient(circle var(--notch) at var(--cut-at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut-at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle var(--notch) at var(--cut-at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle var(--notch) at var(--cut-at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    --cut-at: calc(100% - clamp(96px, 22vw, 150px));
     rotate: -2.5deg;
     animation: bob 2.6s ease-in-out infinite;
     transition: background .2s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
   }
-  .ticket-btn:hover { background: #7cb877; scale: 1.04; animation-play-state: paused; }
+  .ticket-btn:hover { background: #fffde0; scale: 1.04; animation-play-state: paused; }
   .ticket-btn:active { scale: .97; }
-  .ticket-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 6px; }
+  .ticket-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
   .ticket-main {
     flex: 1; min-width: 0;
     padding: clamp(22px, 4vw, 34px) clamp(16px, 3vw, 28px) clamp(22px, 4vw, 34px) clamp(20px, 4vw, 36px);
     display: grid; gap: 6px;
   }
-  .ticket-main small { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+  .ticket-main small { font-weight: 700; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
   .ticket-main b {
-    font-family: var(--hand); font-weight: 700;
-    font-size: clamp(22px, 5.8vw, 40px); line-height: 1.05; white-space: nowrap;
-    filter: url(#rough);
+    font-weight: 800; letter-spacing: -.02em;
+    font-size: clamp(24px, 6vw, 42px); line-height: 1.05; white-space: nowrap;
   }
   .ticket-stub {
     width: clamp(96px, 22vw, 150px); flex: none;
     position: relative;
     display: grid; place-items: center; align-content: center; gap: 2px;
-    font-weight: 800; text-align: center; line-height: 1.05;
+    font-weight: 700; text-align: center; line-height: 1.05;
   }
   .ticket-stub::before {
     content: ""; position: absolute; left: -3px; top: 20px; bottom: 20px; width: 6px;
@@ -288,17 +269,17 @@
     right: max(16px, env(safe-area-inset-right, 0px));
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 12px 18px 12px 16px;
-    background: var(--leaf); color: var(--paper-deep);
+    padding: 13px 18px 12px 18px;
+    background: var(--cream); color: var(--paper-deep);
     border-radius: 999px; text-decoration: none;
-    font-family: var(--hand); font-weight: 700; font-size: 20px; line-height: 1;
-    box-shadow: 0 6px 0 var(--leaf-dim), 0 10px 24px rgba(0, 0, 0, .3);
+    font-weight: 800; font-size: 18px; line-height: 1;
+    box-shadow: 0 5px 0 var(--paper-deep), 0 10px 24px rgba(40, 34, 0, .35);
     rotate: 3deg;
     transition: translate .35s cubic-bezier(.3, 1.4, .5, 1), opacity .25s, scale .3s cubic-bezier(.3, 1.6, .5, 1);
   }
-  .float-ticket span { color: var(--paper-deep); font-size: 18px; }
+  .float-ticket span { font-weight: 400; font-size: 17px; }
   .float-ticket:hover { scale: 1.06; }
-  .float-ticket:focus-visible { outline: 3px solid var(--sky); outline-offset: 4px; }
+  .float-ticket:focus-visible { outline: 3px solid var(--cream); outline-offset: 4px; }
   .float-ticket.away { translate: 0 140%; opacity: 0; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .ticket-btn { animation: none; } }
 
@@ -307,12 +288,12 @@
   .when-grid {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(24px, 4vw, 48px);
-    border-top: 1.5px solid var(--sky-line);
+    border-top: 1.5px solid var(--cream-line);
     padding-top: clamp(24px, 3vw, 36px);
+    margin: 0;
   }
-  .when-grid dt { font-weight: 800; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
-  .when-grid dd { margin: 8px 0 0; font-weight: 800; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.1; text-transform: uppercase; color: var(--cream); }
-  .when-grid dd span { display: block; margin-top: 6px; font-weight: 500; font-size: 15px; text-transform: none; color: var(--sky); }
+  .when-grid dt { font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--cream-dim); }
+  .when-grid dd { margin: 8px 0 0; font-weight: 600; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.1; text-transform: uppercase; }
   @media (max-width: 640px) { .when-grid { grid-template-columns: 1fr; } }
 
   .count {
@@ -320,15 +301,13 @@
     margin-top: clamp(56px, 9vw, 120px);
   }
   .count-num {
-    font-family: var(--hand); font-weight: 700; color: var(--leaf);
+    font-weight: 800; letter-spacing: -.03em;
     font-size: clamp(80px, 15vw, 196px); line-height: .9;
     font-variant-numeric: tabular-nums;
-    filter: url(#rough);
   }
-  .count-text { color: var(--cream); font-size: clamp(17px, 2vw, 22px); font-weight: 500; max-width: 16em; }
 
   footer { padding-block: 48px 56px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cream-dim); }
 
   @media (prefers-reduced-motion: reduce) {
     .ch, .members li { transition: none; }
@@ -336,49 +315,29 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true" focusable="false">
-  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence id="roughNoise" class="noise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
-    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-  <filter id="roughBig" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence class="noise" type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="2" />
-    <feDisplacementMap in="SourceGraphic" scale="11" xChannelSelector="R" yChannelSelector="G" />
-  </filter>
-</svg>
-
 <div class="grain" aria-hidden="true"></div>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="hero-top meta">
-      <div>January 9<br>2027</div>
-      <div class="right">5 PM<br>Entenbach</div>
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <span>VOL. 1</span>
+      <span>2027</span>
     </div>
 
     <h1 class="title" aria-label="Demo Day">
-      <span class="row" aria-hidden="true">
-        <span class="ch" style="--r:-3deg" data-dx="-60" data-dy="-40" data-spin="-14">D</span>
-        <span class="ch" style="font-size:.6em;--y:.1em;--r:5deg" data-dx="-20" data-dy="60" data-spin="22">e</span>
-        <span class="ch" style="font-size:.64em;--y:.02em;--r:-7deg" data-dx="15" data-dy="-90" data-spin="-18">m</span>
-        <span class="ch" style="font-size:.7em;--y:-.1em;--r:4deg" data-dx="70" data-dy="20" data-spin="30">o</span>
-      </span>
-      <span class="row" aria-hidden="true">
-        <span class="ch" style="font-size:.92em;--r:2deg" data-dx="-50" data-dy="50" data-spin="12">D</span>
-        <span class="ch" style="font-size:.6em;--y:-.04em;--r:-5deg" data-dx="10" data-dy="110" data-spin="-26">a</span>
-        <span class="ch" style="font-size:.78em;--y:.14em;--r:9deg" data-dx="80" data-dy="70" data-spin="20">y</span>
-      </span>
-
-      <svg class="note note-1" viewBox="0 0 60 70" aria-hidden="true" data-dx="40" data-dy="-220" data-spin="40">
-        <ellipse cx="17" cy="57" rx="15" ry="10" transform="rotate(-18 17 57)" />
-        <path class="stroke" stroke-width="7" d="M29 54 L36 9 Q48 5 53 12 Q55 20 52 26" />
-      </svg>
-      <svg class="note note-2" viewBox="0 0 70 70" aria-hidden="true" data-dx="60" data-dy="-160" data-spin="-36">
-        <ellipse cx="14" cy="50" rx="12" ry="8.5" transform="rotate(-18 14 50)" />
-        <ellipse cx="52" cy="58" rx="12" ry="8.5" transform="rotate(-18 52 58)" />
-        <path class="stroke" stroke-width="6.5" d="M24 47 L29 7 L64 5 L62 55 M27 26 L63 22" />
-      </svg>
+      <img class="ch" src="title/d1.png" alt="" style="--x:-0.911%;--t:-0.618%;--w:26.904%" data-dx="-60" data-dy="-40" data-spin="-14">
+      <img class="ch" src="title/e.png" alt="" style="--x:26.738%;--t:-0.742%;--w:17.384%" data-dx="-20" data-dy="60" data-spin="22">
+      <img class="ch" src="title/m.png" alt="" style="--x:46.358%;--t:-0.371%;--w:28.974%" data-dx="15" data-dy="-90" data-spin="-18">
+      <img class="ch" src="title/o.png" alt="" style="--x:77.318%;--t:-1.36%;--w:23.593%" data-dx="70" data-dy="20" data-spin="30">
+      <img class="ch" src="title/d2.png" alt="" style="--x:33.113%;--t:49.073%;--w:26.987%" data-dx="-50" data-dy="50" data-spin="12">
+      <img class="ch" src="title/a.png" alt="" style="--x:60.762%;--t:52.287%;--w:18.295%" data-dx="10" data-dy="110" data-spin="-26">
+      <img class="ch" src="title/y.png" alt="" style="--x:57.699%;--t:54.265%;--w:42.219%" data-dx="80" data-dy="70" data-spin="20">
     </h1>
+
+    <div class="hero-foot">
+      <div class="hero-big"><span>Jan 09 5PM</span><span>Entenbach</span></div>
+      <div class="hero-bands"><span>MUTTN</span><span>RABBLE</span><span>돌잡이</span><span>꼴깝</span></div>
+    </div>
   </div>
 </header>
 
@@ -507,8 +466,13 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const floatBtn = document.getElementById('floatTicket');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => floatBtn.classList.toggle('away', e.isIntersecting), { threshold: 0.2 })
-      .observe(document.getElementById('ticket'));
+    const seen = new Map();
+    const io = new IntersectionObserver(es => {
+      for (const e of es) seen.set(e.target, e.isIntersecting);
+      floatBtn.classList.toggle('away', [...seen.values()].some(Boolean));
+    }, { threshold: 0.2 });
+    io.observe(document.getElementById('ticket'));
+    io.observe(document.querySelector('.hero-foot'));
   }
 
   // 공연까지 남은 날
@@ -573,14 +537,6 @@
   addEventListener('resize', onScroll);
   frame();
 
-  // 손글씨 떨림: 노이즈 씨앗을 조금씩 바꿈
-  const noises = document.querySelectorAll('.noise');
-  let seed = 2;
-  setInterval(() => {
-    if (document.hidden) return;
-    seed = seed % 4 + 1;
-    noises.forEach(n => n.setAttribute('seed', seed));
-  }, 180);
 })();
 </script>
 
