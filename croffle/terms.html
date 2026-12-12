@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이용약관 · Croffle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#1c1c1e;
+    --ink-2:#6e6e73;
+    --ink-3:#aeaeb2;
+    --line:#e5e5ea;
+    --r-btn:8px;
+    --r-chip:6px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0e0e0e;
+      --ink:#ebebeb;
+      --ink-2:#98989e;
+      --ink-3:#5d5d63;
+      --line:#2c2c2e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",Segoe UI,Roboto,sans-serif;
+    line-height:1.78;font-size:16px;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px 96px}
+
+  /* 점선 리더 */
+  .toc-row{display:flex;align-items:baseline;gap:14px}
+  .leader{
+    flex:1;align-self:center;height:2px;
+    background-image:radial-gradient(circle, var(--ink-3) 1px, transparent 1.2px);
+    background-size:8px 2px;background-position:center;background-repeat:repeat-x;
+  }
+
+  header.top{padding:64px 0 30px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .kicker{
+    font-size:12px;font-weight:600;letter-spacing:.3em;
+    color:var(--ink-2);margin:0 0 30px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  .kicker .toc-row{gap:18px}
+  h1{
+    font-family:"Gowun Batang","Nanum Myeongjo",Georgia,serif;
+    font-weight:400;font-size:clamp(28px,6vw,36px);line-height:1.45;
+    margin:0 0 10px;letter-spacing:.01em;
+  }
+  h1 .en{display:block;font-size:15px;color:var(--ink-3);font-style:italic;font-weight:400;margin-top:10px;font-family:Georgia,serif}
+  .meta{color:var(--ink-2);font-size:14px;margin:20px 0 0}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .lede{
+    border:1px solid var(--line);border-radius:var(--r-btn);
+    padding:20px 22px;margin:30px 0 8px;
+    font-size:15.5px;color:var(--ink-2);
+  }
+  .lede strong{color:var(--ink)}
+  .lede .en{color:var(--ink-3);font-style:italic;font-size:14px;font-family:Georgia,serif}
+
+  h2{
+    font-family:"Gowun Batang",Georgia,serif;font-weight:700;
+    font-size:20px;margin:56px 0 6px;letter-spacing:.01em;
+  }
+  h2 .toc-row{gap:14px}
+  h2 .num{
+    font-size:13px;color:var(--ink-2);font-weight:400;min-width:26px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;align-self:baseline;
+  }
+  h2 .t{white-space:nowrap}
+  h2 .en{
+    font-size:13px;color:var(--ink-3);font-style:italic;font-weight:400;
+    font-family:Georgia,serif;white-space:nowrap;
+  }
+  h3{font-size:16px;font-weight:700;margin:26px 0 4px}
+  p{margin:12px 0}
+  .en-note{color:var(--ink-3);font-size:13.5px;font-style:italic;margin:4px 0 12px;line-height:1.65;font-family:Georgia,serif}
+  ul{margin:12px 0;padding-left:2px;list-style:none}
+  li{position:relative;padding-left:18px;margin:9px 0}
+  li::before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;background:var(--ink-2)}
+  a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--ink-3)}
+  strong{font-weight:700}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.92em}
+
+  .tbl-scroll{overflow-x:auto;margin:18px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:520px}
+  th{
+    text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-2);
+    letter-spacing:.04em;padding:10px 14px 10px 0;
+    border-bottom:1px solid var(--ink);
+  }
+  td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td b,td strong{font-weight:600}
+  .td-en{font-weight:400;color:var(--ink-3);font-size:12px;font-style:italic;font-family:Georgia,serif}
+
+  .contact{
+    border:1px solid var(--line);border-radius:var(--r-btn);
+    padding:22px;margin:60px 0 0;
+  }
+  .contact .kicker{margin:0 0 10px}
+  .contact a{font-weight:600}
+
+  footer{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    margin-top:44px;padding-top:26px;border-top:1px solid var(--line);
+    color:var(--ink-3);font-size:13px;
+  }
+  footer a{color:var(--ink-2);text-decoration:none}
+  footer a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <p class="kicker"><span class="toc-row"><span>Croffle</span><span class="leader"></span><span>TERMS</span></span></p>
+    <h1>이용약관
+      <span class="en">Terms of Use</span>
+    </h1>
+    <p class="meta">
+      <b>Croffle</b> iPhone·iPad·Mac·Android 앱에 함께 적용됩니다.<br>
+      시행일자 (Effective date): <b>2026년 12월 12일</b>
+    </p>
+  </header>
+
+  <div class="lede">
+    <strong>한눈에 보기.</strong> 기본 편집 기능은 무료이고, Croffle 플러스는 App Store 또는 Google Play로 결제하는 자동 갱신 구독입니다. 해지는 각 스토어의 구독 설정에서 언제든 할 수 있고, 남은 기간까지는 계속 쓸 수 있습니다. 만든 영상과 프로젝트는 이용자의 것이며 기기에만 저장됩니다.
+    <br><br>
+    <span class="en">At a glance — core editing is free; Croffle Plus is an auto-renewing subscription billed through the App Store or Google Play. Cancel any time in your store's subscription settings and keep Plus until the paid period ends. The videos and projects you make are yours and stay on your device.</span>
+  </div>
+
+  <h2><span class="toc-row"><span class="num">01</span><span class="t">약관과 적용 범위</span><span class="leader"></span><span class="en">Scope</span></span></h2>
+  <p>이 약관은 오뜨네(Ohtt, 이하 "개발자")가 제공하는 영상 편집 앱 <b>Croffle</b>(iPhone·iPad·Mac·Android, 이하 "앱")과 앱이 쓰는 서버 기능을 이용하는 조건을 정합니다. 앱을 설치하거나 쓰면 이 약관에 동의한 것으로 봅니다. App Store에서 받은 앱에는 Apple의 표준 사용권 계약(EULA)이, Google Play에서 받은 앱에는 Google Play 서비스 약관이 함께 적용되며, 이 약관과 다른 부분은 이 약관이 먼저입니다(해당 스토어 규칙이 반드시 따르도록 정한 부분은 제외).</p>
+  <p class="en-note">These terms govern your use of Croffle (iPhone, iPad, Mac and Android) and the server features it uses, provided by Ohtt ("we"). By installing or using the app you agree to them. Apple's standard EULA applies to App Store copies and the Google Play Terms of Service apply to Google Play copies; where they differ, these terms prevail except where the store's rules must apply.</p>
+  <h2><span class="toc-row"><span class="num">02</span><span class="t">서비스</span><span class="leader"></span><span class="en">The service</span></span></h2>
+  <p>앱은 영상·사진·소리를 편집해 영상으로 내보내는 도구입니다. 편집·자동 자막·무음 자르기·4K 내보내기 등 기본 기능은 무료이고 워터마크도 붙지 않으며, 일부 스타일·템플릿·효과와 더 넉넉한 AI 사용량은 유료 구독 <b>Croffle 플러스</b>로 제공합니다. 회원가입 없이 쓸 수 있고, 로그인은 플러스를 여러 기기에서 쓰려는 경우에만 씁니다.</p>
+  <p>자동 자막·말로 자르기 같은 음성 인식 기능은 기기 안 음성 인식을 쓰므로 기기·OS에 따라 쓸 수 없을 수 있습니다(예: Android 14 미만).</p>
+  <p class="en-note">Croffle edits videos, photos and audio and exports videos. Core editing, auto captions, silence cutting and 4K export are free with no watermark; some styles, templates, effects and higher AI limits are part of the paid Croffle Plus subscription. No account is needed; signing in is only used to share Plus across devices. Speech features use on-device recognition and may be unavailable on some devices or OS versions (e.g. Android below 14).</p>
+  <h2><span class="toc-row"><span class="num">03</span><span class="t">Croffle 플러스(구독)</span><span class="leader"></span><span class="en">Croffle Plus subscription</span></span></h2>
+  <ul>
+    <li><strong>결제.</strong> 구독은 App Store(Apple) 또는 Google Play가 결제를 처리합니다. 가격과 기간(월간·연간)은 앱의 구매 화면과 스토어에 표시된 대로이며, 개발자는 카드 정보를 받지 않습니다.</li>
+    <li><strong>자동 갱신.</strong> 구독은 해지하지 않으면 같은 기간·가격으로 자동 갱신됩니다. App Store는 현재 기간이 끝나기 24시간 전까지 해지하지 않으면 갱신되며, Google Play는 다음 결제일 전에 해지하지 않으면 갱신됩니다. 가격이 바뀌면 스토어 규칙에 따라 미리 알립니다.</li>
+    <li><strong>해지.</strong> iPhone·iPad·Mac: 설정 › Apple 계정 › 구독. Android: Play 스토어 › 결제 및 정기 결제 › 정기 결제. 해지해도 이미 결제한 기간이 끝날 때까지 플러스를 쓸 수 있습니다. 앱을 지우거나 계정을 지워도 구독은 해지되지 않습니다.</li>
+    <li><strong>환불.</strong> 결제를 처리한 Apple 또는 Google의 환불 정책과 관계 법령에 따릅니다. 환불은 각 스토어에 요청해 주세요(Apple: reportaproblem.apple.com, Google Play: Play 스토어 주문 내역).</li>
+    <li><strong>여러 기기.</strong> 같은 계정으로 로그인하면 한 구독을 iPhone·iPad·Mac·Android에서 함께 쓸 수 있습니다. 한 계정은 기기 3대까지이며, 한 구매는 한 계정에만 연결됩니다.</li>
+    <li><strong>기능 변경.</strong> 플러스에 들어가는 항목은 업데이트로 늘거나 바뀔 수 있습니다. 이미 결제한 기간 동안 핵심 혜택을 크게 줄이는 변경은 하지 않습니다.</li>
+  </ul>
+  <p class="en-note">Payments are handled by the App Store or Google Play; prices and periods are as shown in the app and the store. Subscriptions renew automatically unless cancelled — on the App Store at least 24 hours before the period ends, on Google Play before the next billing date. Cancel in Settings › Apple Account › Subscriptions (Apple) or Play Store › Payments &amp; subscriptions › Subscriptions (Android); Plus stays active until the paid period ends. Deleting the app or your account does not cancel a subscription. Refunds follow Apple's or Google's refund policy and applicable law; request them from the store. One subscription can be used on up to 3 devices signed in to the same account.</p>
+  <h2><span class="toc-row"><span class="num">04</span><span class="t">계정</span><span class="leader"></span><span class="en">Account</span></span></h2>
+  <p>로그인은 선택이며 Apple 또는 Google 계정으로 합니다. 계정 정보는 이용자가 책임지고 관리해야 하며, 앱의 설정 › 계정 › 계정 지우기에서 언제든 계정을 지울 수 있습니다(<a href="/croffle/delete-account.html">계정 삭제 요청 페이지</a>도 있습니다). 처리하는 정보는 <a href="/croffle/privacy.html">개인정보 처리방침</a>을 따릅니다.</p>
+  <p class="en-note">Signing in is optional and uses Apple or Google. You can delete your account at any time in Settings › Account › Delete account or via the account deletion page. Data handling is described in the Privacy Policy.</p>
+  <h2><span class="toc-row"><span class="num">05</span><span class="t">내 콘텐츠</span><span class="leader"></span><span class="en">Your content</span></span></h2>
+  <p>이용자가 고르거나 찍은 영상·사진·소리와 만든 프로젝트·영상의 권리는 이용자에게 있습니다. 이 파일들은 기기에만 저장되며 개발자 서버로 올라가지 않습니다(AI 목소리·AI 캡션·스타일 공유 링크처럼 이용자가 쓰는 기능의 글은 처리방침에 적은 대로 서버를 거칩니다). 이용자는 쓰는 소재에 필요한 권리(초상권·저작권 등)를 갖추어야 하며, 기기 분실·앱 삭제로 사라진 파일은 개발자가 되살릴 수 없으니 중요한 프로젝트는 [파일로 보내기] 등으로 따로 보관해 주세요.</p>
+  <p class="en-note">You own the media you use and the projects and videos you make. They stay on your device and are not uploaded (text used by features such as AI voice, AI caption and style links is processed as described in the Privacy Policy). You are responsible for having the rights to the material you use. We cannot recover files lost with a device or the app, so keep copies of important projects.</p>
+  <h2><span class="toc-row"><span class="num">06</span><span class="t">앱이 제공하는 소재</span><span class="leader"></span><span class="en">Content provided in the app</span></span></h2>
+  <p>앱 안의 템플릿·스타일·글꼴·효과·효과음·음악·스티커(이하 "소재")는 앱으로 만드는 영상에 넣어 개인·상업 영상으로 게시하는 데 쓸 수 있습니다. 소재만 따로 떼어 내 재배포·판매하거나 다른 서비스의 소재로 쓰는 것은 허용하지 않습니다. 일부 음악·소재는 출처 표기가 필요할 수 있으며, 그때는 앱이 안내하는 출처 문구를 따라 주세요. 소재의 권리는 개발자 또는 각 제공자에게 있습니다.</p>
+  <p class="en-note">Templates, styles, fonts, effects, sound effects, music and stickers in the app may be used in videos you make with the app, including commercial posts. You may not extract, redistribute or resell them on their own. Some music or assets may require attribution; follow the credit shown in the app. Rights remain with us or the respective providers.</p>
+  <h2><span class="toc-row"><span class="num">07</span><span class="t">AI 기능</span><span class="leader"></span><span class="en">AI features</span></span></h2>
+  <p>AI 목소리·AI 캡션 등 AI 기능의 결과는 자동으로 만들어지므로 정확하지 않거나 의도와 다를 수 있습니다. 게시 전에 이용자가 확인해 주세요. AI 기능에는 하루 사용량 한도가 있으며, 무료·플러스 한도는 앱에 표시된 대로이고 바뀔 수 있습니다. 다른 사람을 사칭하거나 속이는 목소리·글, 법에 어긋나는 내용을 만드는 데 쓰면 안 됩니다.</p>
+  <p class="en-note">AI voice and AI caption results are generated automatically and may be inaccurate; review them before posting. AI features have daily limits as shown in the app, which may change. Do not use them to impersonate or deceive others or to create unlawful content.</p>
+  <h2><span class="toc-row"><span class="num">08</span><span class="t">금지 행위</span><span class="leader"></span><span class="en">Prohibited use</span></span></h2>
+  <ul>
+    <li>앱·서버를 역설계·변조하거나, 결제·사용량 한도·로그인을 우회하는 행위</li>
+    <li>서버에 비정상적으로 많은 요청을 보내거나 서비스를 방해하는 행위</li>
+    <li>타인의 권리(저작권·초상권·개인정보)를 침해하거나 법에 어긋나는 콘텐츠를 만들고 퍼뜨리는 행위</li>
+    <li>스타일 공유 링크 등으로 불법·유해한 내용을 공유하는 행위</li>
+  </ul>
+  <p>이런 경우 개발자는 해당 링크를 지우거나 계정·서버 기능 이용을 제한할 수 있습니다.</p>
+  <p class="en-note">Do not reverse engineer or tamper with the app or servers, bypass payments, limits or sign-in, overload or disrupt the service, infringe others' rights, or share unlawful or harmful content (including via style links). We may remove such links or restrict account or server features.</p>
+  <h2><span class="toc-row"><span class="num">09</span><span class="t">서비스 변경과 중단</span><span class="leader"></span><span class="en">Changes to the service</span></span></h2>
+  <p>개발자는 앱을 개선하기 위해 기능을 더하거나 바꾸거나 뺄 수 있습니다. 서버 점검·장애나 제공자(Apple·Google·AI 제공자 등)의 사정으로 일부 기능을 잠시 쓰지 못할 수 있습니다. 서비스를 끝내야 할 때는 앱이나 이 페이지에서 미리 알리며, 기기 안의 프로젝트와 영상은 그대로 남습니다.</p>
+  <p class="en-note">We may add, change or remove features. Some features may be temporarily unavailable due to maintenance, outages or third-party providers. If we end the service we will give notice in the app or on this page; projects and videos on your device remain.</p>
+  <h2><span class="toc-row"><span class="num">10</span><span class="t">책임의 한계</span><span class="leader"></span><span class="en">Limitation of liability</span></span></h2>
+  <p>개발자는 관계 법령이 허용하는 범위에서, 이용자의 기기·네트워크 상태, 이용자가 만든 콘텐츠, 제3자 서비스(스토어·SNS·AI 제공자)로 생긴 손해에 책임을 지지 않습니다. 다만 개발자의 고의 또는 중대한 과실로 생긴 손해는 그렇지 않습니다.</p>
+  <p class="en-note">To the extent permitted by law, we are not liable for damage arising from your device or network, content you create, or third-party services (stores, social networks, AI providers), except for damage caused by our intent or gross negligence.</p>
+  <h2><span class="toc-row"><span class="num">11</span><span class="t">약관 변경</span><span class="leader"></span><span class="en">Changes to these terms</span></span></h2>
+  <p>약관을 바꿀 때는 이 페이지에 시행일과 함께 먼저 게시합니다. 이용자에게 불리한 변경은 시행 7일 전(중요한 변경은 30일 전)부터 알립니다. 바뀐 약관에 동의하지 않으면 앱 이용을 멈추고 구독을 해지할 수 있습니다.</p>
+  <p class="en-note">We post changes here with an effective date. Changes unfavourable to you are announced at least 7 days in advance (30 days for material changes). If you do not agree, you may stop using the app and cancel your subscription.</p>
+  <h2><span class="toc-row"><span class="num">12</span><span class="t">준거법과 분쟁</span><span class="leader"></span><span class="en">Governing law</span></span></h2>
+  <p>이 약관은 대한민국 법을 따르며, 분쟁은 민사소송법에 따른 관할 법원에서 해결합니다. 소비자에게 더 유리한 강행 법규가 있으면 그것을 따릅니다.</p>
+  <p class="en-note">These terms are governed by the laws of the Republic of Korea; disputes go to the competent court under the Korean Civil Procedure Act. Mandatory consumer protections that are more favourable to you still apply.</p>
+  <h2><span class="toc-row"><span class="num">13</span><span class="t">문의</span><span class="leader"></span><span class="en">Contact</span></span></h2>
+  <p>약관·구독·서비스에 관한 문의: <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a></p>
+  <p class="en-note">Questions about these terms, subscriptions or the service: ohttangent@gmail.com</p>
+
+  <p>개발자: Ohtt(오뜨네) · 연락처: <a href="mailto:ohttangent@gmail.com">ohttangent@gmail.com</a> · <a href="/croffle/privacy.html">개인정보 처리방침</a> · 웹사이트: <a href="https://www.ohttne.com/">https://www.ohttne.com/</a></p>
+
+</div>
+</body>
+</html>
