@@ -9,6 +9,7 @@
 `_` 로 시작하는 폴더는 GitHub Pages(Jekyll)가 배포에서 뺀다.
 """
 import datetime, html, json, os, sys, urllib.request
+import nemong_tips
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.ohttne.com"
@@ -68,7 +69,9 @@ APPS = [
         extra=[("맥용 내려받기", "https://nemong.ohttne.com/mac/"), ("AI 연결 가이드", "https://nemong.ohttne.com/mcp/")],
         cap=[("Released", "2026.10"), ("Platform", "iOS · iPadOS · Android · macOS"), ("Price", "무료 · 플러스 구독")],
         shots=["편집 화면", "템플릿 둘러보기", "스토리 모드", "하단 그라데이션", "형광펜", "말풍선", "스티커 팩", "디카·필름 필터", "칸 나누기", "글 움직임"],
-        desc="인스타 카드뉴스와 캐러셀을 폰에서 바로 만드는 네몽. 템플릿 둘러보기와 커뮤니티, 스토리 모드, 형광펜·말풍선·스티커, 필터, 칸 나누기, 글 움직임까지.",
+        seo_title="네몽 — 인스타 카드뉴스 만들기 앱 (아이폰·안드로이드·맥)", faq=nemong_tips.APP_FAQ,
+        tips=[(t["title"], f'/nemong/{t["slug"]}/') for t in nemong_tips.TIPS] + [("네몽 사용 가이드", nemong_tips.GUIDE)],
+        desc="휴대폰에서 인스타 카드뉴스와 캐러셀을 만드는 앱 네몽. 무료로 만들고 워터마크 없이 저장해요. 템플릿 둘러보기와 커뮤니티, 스토리 모드, 형광펜·말풍선·스티커, 필터, 칸 나누기, 글 움직임까지.",
     ),
     dict(
         key="threes", privacy="https://ohtt-ios.github.io/Threes-public/privacy.html", kind="MultimediaApplication", title="Threes", ko="Threes", cat="영상 일기", new=False,
@@ -244,7 +247,17 @@ def page_app(a):
         for i, s in enumerate(a["shots"], 1))
     name = a["title"] if a["ko"] == a["title"] else f'{a["title"]} · {a["ko"]}'
     meta = ('' if a.get("soon") else f'<meta name="apple-itunes-app" content="app-id={app_id(a)}">\n') + app_ld(a)
-    return head(f'{name} — {a["cat"]} 앱 · {NAME}', a["desc"], f'/{a["key"]}/', extra=meta) + f'''<main class="proj" style="--poster:{a["poster"]}">
+    faq = ""
+    if a.get("faq"):
+        meta += ld({"@context": "https://schema.org", **nemong_tips.faq_ld(a["faq"])})
+        faq = f'''    <section class="faq" aria-label="자주 묻는 질문">
+      <h2>자주 묻는 질문</h2>
+{nemong_tips.faq_html(a["faq"])}
+      <h2>더 읽기</h2>
+      <ul>{"".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in a["tips"])}</ul>
+    </section>
+'''
+    return head(f'{a.get("seo_title") or name + " — " + a["cat"] + " 앱"} · {NAME}', a["desc"], f'/{a["key"]}/', extra=meta) + f'''<main class="proj" style="--poster:{a["poster"]}">
   <h1 class="p-title">{e(a["title"])}</h1>
   <aside class="p-side">
     <p class="ko">{e(a["ko"])} — {e(a["cat"])}</p>
@@ -264,7 +277,7 @@ def page_app(a):
     <div class="shots" aria-label="{e(a["ko"])} 스크린샷">
 {shots}
     </div>
-    <section class="p-index" aria-label="다른 앱">
+{faq}    <section class="p-index" aria-label="다른 앱">
       <ul class="index">
 {index_rows(current=a["key"])}
       </ul>
@@ -338,7 +351,7 @@ def page_privacy():
 ''' + tail()
 
 
-PAGES = ["/", *[f'/{a["key"]}/' for a in APPS], "/siori/tour/", "/about/", "/bside/", "/privacy/", "/privacy.html"]
+PAGES = ["/", *[f'/{a["key"]}/' for a in APPS], *nemong_tips.PATHS, "/siori/tour/", "/about/", "/bside/", "/privacy/", "/privacy.html"]
 
 
 def sitemap():
@@ -424,6 +437,9 @@ if __name__ == "__main__":
     write("index.html", page_home())
     for a in APPS:
         write(f'{a["key"]}/index.html', page_app(a))
+    for t in nemong_tips.TIPS:
+        write(f'nemong/{t["slug"]}/index.html', nemong_tips.page(t))
+    write("llms.txt", nemong_tips.llms())
     write("about/index.html", page_about())
     write("privacy/index.html", page_privacy())
     write("sitemap.xml", sitemap())
