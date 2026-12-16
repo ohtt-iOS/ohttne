@@ -130,7 +130,7 @@
     </h1>
     <p class="meta">
       <b>Croffle</b>(이하 "앱")은 이용자의 개인정보를 소중히 여기며, 아래와 같이 데이터를 처리합니다. iPhone·iPad·Mac·Android 앱에 함께 적용됩니다.<br>
-      시행일자 (Effective date): <b>2026년 12월 15일</b>
+      시행일자 (Effective date): <b>2026년 12월 16일</b>
     </p>
   </header>
 
@@ -164,6 +164,8 @@
         <tr><td>AI 목소리에 넣은 글 (쓸 때만)<br><span class="td-en">Text for AI voice</span></td><td>글을 목소리로 바꾸기 위해(4항)</td><td>저장하지 않음 — 사용량 숫자만 서버에</td></tr>
         <tr><td>AI 캡션 재료 (쓸 때만)<br><span class="td-en">Material for AI caption</span></td><td>영상과 함께 올릴 글을 쓰기 위해 — 자막·화면 글·메모·프로젝트 이름(5항)</td><td>개발자 서버에 일부 30일</td></tr>
         <tr><td>공유한 스타일 (쓸 때만)<br><span class="td-en">Shared styles</span></td><td>스타일을 링크로 다른 사람에게 주기 위해 — 스타일 설정·이름·견본 글·견본 그림(6항)</td><td>개발자 서버에 1년</td></tr>
+        <tr><td>문의 내용 (보낼 때만)<br><span class="td-en">Support messages</span></td><td>문의에 답하기 위해 — 답장 받을 이메일, 문의 글, 앱·OS 버전과 기기 모델, 이용자가 켠 경우 오류 기록(8항)</td><td>개발자 메일로 전달 — 서버에 저장하지 않음</td></tr>
+        <tr><td>편집 화면 도움말 질문 (공유를 켠 때만, iPhone·iPad)<br><span class="td-en">In-editor help questions</span></td><td>도움말을 고치기 위해 — 질문 글과 누른 버튼, 앱 버전. 이름·계정·설치 식별자와 연결하지 않음(8항)</td><td>개발자 서버에 30일</td></tr>
         <tr><td>계정·구매 연결 기록 (로그인 시)<br><span class="td-en">Account · purchase links</span></td><td>여러 기기에서 같은 Croffle 플러스를 쓰기 위해 — 계정 식별자, 기기 종류, 스토어 거래 번호(7항). 이메일·이름은 저장하지 않음</td><td>개발자 서버</td></tr>
         <tr><td>인스타그램 게시물 정보 (연결 시)<br><span class="td-en">Instagram post data</span></td><td>대본 탭 달력에 내가 올린 게시물·조회수를 보여 주기 위해 — 계정 이름·프로필 사진·팔로워 수, 게시물 날짜·캡션·썸네일·종류·조회수·좋아요·댓글 수, 접근 토큰(15항)</td><td>기기(로컬) — 개발자 서버에 저장하지 않음</td></tr>
       </tbody>
@@ -215,10 +217,11 @@
     <li><strong>음악</strong>: 음악을 듣거나 넣을 때 음원 파일을 제공처(incompetech.com)에서 내려받습니다.</li>
     <li><strong>AI 앱 연결 (Mac, 기본 꺼짐)</strong>: 이용자가 켜면 이 Mac 안에서만 열리는 연결로 Claude 같은 AI 앱이 Croffle을 조작합니다. Croffle은 이 과정에서 프로젝트 정보를 개발자 서버로 보내지 않습니다. 다만 연결한 AI 앱은 받은 프로젝트 정보·받아쓴 글·장면 그림을 그 앱의 회사로 보낼 수 있으며, 이는 그 회사의 방침을 따릅니다.</li>
     <li><strong>스마트폰에서 가져오기 (Mac)</strong>: 같은 Wi-Fi 안에서 스마트폰이 Mac으로 직접 보내며, 외부 서버를 거치지 않습니다.</li>
-    <li><strong>문의·문제 신고</strong>: 이용자가 메일로 보낼 때만, 이용자가 확인한 진단 정보(앱·OS 버전, 기기 모델, 최근 로그 — 파일 이름과 글 내용은 가림)가 첨부됩니다.</li>
+    <li><strong>문의·문제 신고</strong>: 이용자가 보낼 때만 전달됩니다. iPhone·iPad·Android의 앱 안 문의하기는 답장 받을 이메일, 문의 글, 앱·OS 버전과 기기 모델, 지원 코드를 개발자 서버(Cloudflare)를 거쳐 개발자 메일로 보내며, 서버에는 저장하지 않습니다. '오류 기록 같이 보내기'를 켜 두면 최근 로그(파일 이름과 글 내용은 가림)도 첨부되고, 끄면 보내지 않습니다. Mac은 이용자의 메일 앱으로 보냅니다.</li>
+    <li><strong>편집 화면 도움말 (iPhone·iPad)</strong>: 질문에는 앱 안에서 답합니다. 이용자가 '공유'를 켠 경우에만 질문 글과 누른 버튼, 앱 버전을 개발자 서버로 보내며, 이름·계정·설치 식별자와 연결하지 않고 30일 뒤 지웁니다. 기본은 꺼짐이고 언제든 끌 수 있습니다.</li>
     <li><strong>다른 앱으로 보내기</strong>: 내보낸 영상을 YouTube·Instagram·TikTok 등으로 보내면 이용자의 선택에 따라 그 앱으로 전달됩니다.</li>
   </ul>
-  <p class="en-note">Fonts are downloaded from the developer's font server (fonts.ohttne.com, Cloudflare) with no identifiers. On-device speech models are downloaded by Apple (or the device speech service on Android). GIF search opens GIPHY inside the app; search terms and connection data go to GIPHY. Music files are downloaded from the provider (incompetech.com) when you preview or add a track. AI app connection (Mac, off by default) is a local-only connection on your Mac; Croffle sends nothing to our servers for it, but the AI app you connect may send the project information, transcripts and frames it receives to its own provider under that provider's policy. "Import from phone" (Mac) transfers directly over the same Wi-Fi. Diagnostics (versions, device model, redacted recent logs) are attached only to emails you choose to send. Videos you share go to the app you choose.</p>
+  <p class="en-note">Fonts are downloaded from the developer's font server (fonts.ohttne.com, Cloudflare) with no identifiers. On-device speech models are downloaded by Apple (or the device speech service on Android). GIF search opens GIPHY inside the app; search terms and connection data go to GIPHY. Music files are downloaded from the provider (incompetech.com) when you preview or add a track. AI app connection (Mac, off by default) is a local-only connection on your Mac; Croffle sends nothing to our servers for it, but the AI app you connect may send the project information, transcripts and frames it receives to its own provider under that provider's policy. "Import from phone" (Mac) transfers directly over the same Wi-Fi. Support messages are sent only when you send them: on iPhone, iPad and Android the in-app contact form passes your reply email address, message, app and OS version, device model and support code through our server (Cloudflare) to the developer's mailbox without storing them on the server; redacted recent logs are attached only if you leave that option on. On Mac, your own mail app is used. In-editor help (iPhone and iPad) answers inside the app; only if you turn on sharing (off by default) are your questions, the buttons you tap and the app version sent to our server, not linked to your name, account or install ID, and deleted after 30 days. Videos you share go to the app you choose.</p>
 
   <h2><span class="toc-row"><span class="num">09</span><span class="t">보유 기간과 삭제</span><span class="leader"></span><span class="en">Retention and deletion</span></span></h2>
   <div class="tbl-scroll">
@@ -230,6 +233,8 @@
         <tr><td>멈춤 진단 정보</td><td>90일 뒤 삭제</td></tr>
         <tr><td>AI 목소리 사용량 (글 내용 없음)</td><td>설치 식별자별 하루 사용량 숫자를 운영 통계로 보관</td></tr>
         <tr><td>AI 캡션 기록</td><td>30일 뒤 삭제 · IP별 하루 횟수는 8일 뒤 삭제</td></tr>
+        <tr><td>문의 내용</td><td>서버에는 저장하지 않음 · 개발자 메일함의 문의 메일은 답변과 같은 문제 확인을 위해 보관(요청하면 삭제)</td></tr>
+        <tr><td>편집 화면 도움말 질문 (공유를 켠 때만)</td><td>30일 뒤 삭제</td></tr>
         <tr><td>공유한 스타일</td><td>파일은 1년 뒤 삭제 · 링크 기록은 보관(요청하면 삭제)</td></tr>
         <tr><td>계정·기기 기록</td><td>계정을 지울 때까지 — 지우면 바로 삭제</td></tr>
         <tr><td>구매 연결 기록</td><td>계정을 지우면 계정과의 연결을 끊고 보관</td></tr>
