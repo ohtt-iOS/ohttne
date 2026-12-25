@@ -1,6 +1,6 @@
 # Ohtt
 
-> 1인 앱 스튜디오. 카드뉴스 앱 네몽(Nemong)을 비롯해 작은 앱을 만든다.
+> 1인 앱 스튜디오. 카드뉴스 앱 네몽(Nemong), 영상 편집 앱 크로플(Croffle)을 비롯해 작은 앱을 만든다.
 
 ## 네몽 (Nemong)
 
@@ -25,6 +25,17 @@
 - 어떤 기기에서 쓸 수 있나요? 아이폰과 아이패드(iOS·iPadOS 17 이상), 안드로이드(9 이상), 맥(macOS 14 이상)에서 쓸 수 있어요.
 - 회원가입을 해야 하나요? 아니요. 만들고 저장하는 데는 가입이 필요 없어요. 커뮤니티에서 템플릿을 저장하거나 올릴 때, 다른 기기에서 이어서 작업할 때만 로그인해요.
 - 사진 편집도 되나요? 네. 자르기, 밝기와 색 조정, 필터 22종, 사진 2~8장을 한 페이지에 나눠 넣기, 얼굴이나 번호판 흐리게 가리기를 할 수 있어요. 얼굴 보정 기능은 없어요.
+
+## 크로플 (Croffle)
+
+말하는 영상을 글 지우듯 편집하는 앱. 받아쓴 글에서 문장을 지우면 영상도 같이 잘린다. 자동 자막, 무음 자르기, 대본 보며 촬영, AI 목소리를 지원하고 워터마크 없이 저장한다. 아이폰·아이패드·안드로이드·맥 지원.
+
+- [크로플 소개](https://www.ohttne.com/croffle/)
+- [App Store](https://apps.apple.com/kr/app/id6834720775)
+- [Google Play](https://play.google.com/store/apps/details?id=com.ohtt.croffle)
+- [맥 앱](https://croffle-share.ohttne.com/mac/)
+- [사용 가이드](https://croffle-share.ohttne.com/guide/)
+- [AI 연결 가이드](https://croffle-share.ohttne.com/mcp/)
 
 ## 다른 앱
 

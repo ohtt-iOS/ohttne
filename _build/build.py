@@ -86,6 +86,20 @@ APPS = [
         shots=["카페 3컷", "테니스 3컷", "템플릿 고르기", "3초 촬영", "완성 화면"],
         desc="오늘 하루, 딱 세 컷이면 돼요. 3초 영상 세 개를 이어 9:16 세로 영상으로 만드는 영상 일기 앱 Threes.",
     ),
+    dict(
+        key="croffle", privacy="/croffle/privacy.html", kind="MultimediaApplication", title="Croffle", ko="크로플", cat="영상 편집", new=False,
+        poster="#0b0b0b", store="https://apps.apple.com/kr/app/id6834720775",
+        play="https://play.google.com/store/apps/details?id=com.ohtt.croffle",
+        lead="말하는 영상을 글 지우듯 편집해요. 받아쓴 글에서 잘못 말한 문장을 지우면 영상도 같이 잘리는 영상 편집 앱.",
+        problem="말하는 영상은 찍는 것보다 편집이 오래 걸렸어요. 다시 말한 부분을 찾아 자르고, 말이 끊긴 구간을 줄이고, 자막을 한 줄씩 적다 보면 짧은 영상 하나에도 몇 시간이 갔습니다.",
+        solution="영상 속 말을 글로 받아써서, 필요 없는 문장을 지우면 그 구간이 같이 잘립니다. 말 없는 구간은 한 번에 정리하고, 자동 자막에는 한글 폰트와 스타일을 바로 입혀요. 대본을 보며 찍는 프롬프터와 효과음, 화면 전환, 썸네일까지 한 앱에 담았고 워터마크 없이 저장합니다. 맥에서는 Claude나 ChatGPT에 연결해 말로 편집을 맡길 수도 있어요.",
+        pills=["iOS 26+", "iPhone", "iPad", "Android 12+", "macOS 26+"],
+        extra=[("맥용 내려받기", "https://croffle-share.ohttne.com/mac/"), ("사용 가이드", "https://croffle-share.ohttne.com/guide/"), ("AI 연결 가이드", "https://croffle-share.ohttne.com/mcp/")],
+        cap=[("Released", "2026.12"), ("Platform", "iOS · iPadOS · Android · macOS"), ("Price", "무료 · 플러스 구독")],
+        shots=["글로 하는 컷 편집", "맥에서 AI에게 편집 맡기기", "자동 자막", "AI 목소리", "무음 자르기", "텍스트 템플릿", "대본 보면서 촬영"],
+        seo_title="크로플 — 자동 자막·컷 편집 영상 편집 앱 (아이폰·안드로이드·맥)",
+        desc="말하는 영상을 글 지우듯 편집하는 앱 크로플(Croffle). 글로 하는 컷 편집, 무음 자르기, 자동 자막과 한글 폰트, 대본 보며 촬영, AI 목소리, 썸네일까지. 워터마크 없이 저장해요.",
+    ),
 ]
 
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>'
@@ -220,7 +234,7 @@ def side_b():
 
 
 def page_home():
-    desc = f"1인 앱 스튜디오 {NAME}. 독서 기록 앱 시오리, 밴드 합주 연습 앱 포밴드, 사진 정리 앱 아사진정리해야되는데, 영상 일기 앱 Threes, 카드뉴스 앱 네몽을 만듭니다."
+    desc = f"1인 앱 스튜디오 {NAME}. 독서 기록 앱 시오리, 밴드 합주 연습 앱 포밴드, 사진 정리 앱 아사진정리해야되는데, 영상 일기 앱 Threes, 카드뉴스 앱 네몽, 영상 편집 앱 크로플을 만듭니다."
     return head(f"{NAME} — 취미가 오래 가도록, 작은 앱을 만듭니다", desc, "/", intro=True, extra=home_ld()) + f'''<main class="home">
   <div>
     <h1 class="sr">{NAME} — 앱 목록</h1>
@@ -310,7 +324,7 @@ def page_about():
     <div class="cap"><span class="nm">{NAME}</span><span class="r"><span><b>Apps</b>{len(APPS)}</span><span><b>Since</b>{YEAR}</span><span><b>Made by</b>1명</span></span></div>
     <p class="statement">취미가 오래 가도록,<br>작은 앱을 만듭니다.</p>
     <div class="prose">
-      <p>책을 읽고, 밴드 합주를 하고, 밀린 사진을 정리하고, 하루를 짧은 영상으로 남기고, 인스타에 올릴 카드뉴스를 만드는 일. 제가 매일 하는 일에 필요한 도구를 직접 만들어 쓰고, 손에 익은 것부터 하나씩 App Store와 Google Play에 올립니다.</p>
+      <p>책을 읽고, 밴드 합주를 하고, 밀린 사진을 정리하고, 하루를 짧은 영상으로 남기고, 인스타에 올릴 카드뉴스를 만들고, 말하는 영상을 편집하는 일. 제가 매일 하는 일에 필요한 도구를 직접 만들어 쓰고, 손에 익은 것부터 하나씩 App Store와 Google Play에 올립니다.</p>
       <p>앱에 대한 의견이나 제안은 언제든 메일로 보내 주세요.</p>
     </div>
     <section class="p-index" aria-label="앱 목록">
@@ -325,7 +339,7 @@ def page_about():
 
 
 def page_privacy():
-    desc = f"{NAME} 앱별 개인정보 처리방침 — 시오리, 포밴드, 아사진정리해야되는데, 네몽, Threes."
+    desc = f"{NAME} 앱별 개인정보 처리방침 — 시오리, 포밴드, 아사진정리해야되는데, 네몽, Threes, 크로플."
     rows = "\n".join(
         f'      <li><a class="row cur" href="{e(a["privacy"])}"><span class="no">[{n:02d}]</span><span class="t">{e(a["title"])}</span>'
         f'<span class="badge"><img src="/assets/apps/{a["key"]}.png" alt="" width="27" height="27">'

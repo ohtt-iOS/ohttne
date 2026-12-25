@@ -379,7 +379,7 @@ def llms():
     faq = "\n".join(f"- {q} {a}" for q, a in APP_FAQ)
     return f'''# Ohtt
 
-> 1인 앱 스튜디오. 카드뉴스 앱 네몽(Nemong)을 비롯해 작은 앱을 만든다.
+> 1인 앱 스튜디오. 카드뉴스 앱 네몽(Nemong), 영상 편집 앱 크로플(Croffle)을 비롯해 작은 앱을 만든다.
 
 ## 네몽 (Nemong)
 
@@ -398,6 +398,17 @@ def llms():
 ## 네몽 자주 묻는 질문
 
 {faq}
+
+## 크로플 (Croffle)
+
+말하는 영상을 글 지우듯 편집하는 앱. 받아쓴 글에서 문장을 지우면 영상도 같이 잘린다. 자동 자막, 무음 자르기, 대본 보며 촬영, AI 목소리를 지원하고 워터마크 없이 저장한다. 아이폰·아이패드·안드로이드·맥 지원.
+
+- [크로플 소개]({SITE}/croffle/)
+- [App Store](https://apps.apple.com/kr/app/id6834720775)
+- [Google Play](https://play.google.com/store/apps/details?id=com.ohtt.croffle)
+- [맥 앱](https://croffle-share.ohttne.com/mac/)
+- [사용 가이드](https://croffle-share.ohttne.com/guide/)
+- [AI 연결 가이드](https://croffle-share.ohttne.com/mcp/)
 
 ## 다른 앱
 
